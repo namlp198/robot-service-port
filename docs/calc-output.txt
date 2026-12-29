@@ -1,0 +1,54 @@
+1. VIN fuse, 0154001.DRT (454 series, 1 A slow)
+  continuous load allowed at 60 C: 0.72 A
+  [PASS] load at 9 V: 0.68 A, 94% of the allowed current
+  [PASS] load at 12 V: 0.50 A, 69% of the allowed current
+  [PASS] load at 24 V: 0.25 A, 35% of the allowed current
+  [PASS] load at 48 V: 0.13 A, 18% of the allowed current
+  [PASS] inrush does not age the fuse: 0.19 A for 2.5 ms = 0.00009 A2s < 22 % of 1.98 A2s
+  selectivity: I2t 1.98 A2s here against 3.65 A2s in board A: this fuse opens first
+2. 24 V line
+  [PASS] drop at 0.25 A: 139 mV, loop 0.56 ohm
+3. VIN clamp: SMCJ60CA (chosen) against SMCJ33CA
+  SMCJ60CA: conducts from 63.7 V at -20 C, clamps at 96.8 V, 15.5 A
+    28.8 V on the line: no conduction
+    42.0 V on the line: no conduction
+    54.6 V on the line: no conduction
+  SMCJ33CA: conducts from 35.0 V at -20 C, clamps at 53.3 V, 28.1 A
+    28.8 V on the line: no conduction
+    42.0 V on the line: 6 A, about 222 W in the TVS
+    54.6 V on the line: 20 A, about 749 W in the TVS
+  [PASS] SMCJ60CA never conducts up to 60 V, -20 C: 63.7 V
+  [PASS] clamp below the 100 V limit of board A: 96.8 V
+4. VIN LED, 22 kohm 1206, green 0603 with 1N4148W across it
+  [PASS] resistor power at 24 V: 1.0 mA, 21 mW, limit 150 mW
+  [PASS] resistor power at 48 V: 2.1 mA, 94 mW, limit 150 mW
+  [PASS] resistor power at 60 V: 2.6 mA, 150 mW, limit 250 mW
+  [PASS] reverse voltage on the LED: 1N4148W limits it to about 1 V (LED limit 5 V)
+5. 3V3 from the Nucleo, TCAN3413
+  [PASS] VCC at the transceiver, dominant: 3.23 V at 60 mA (limit 3.0 V)
+  [PASS] VCC at the transceiver, bus shorted: 3.22 V at 130 mA (limit 3.0 V)
+  [PASS] share of the Nucleo regulator: 130 mA of 1300 mA
+6. CAN termination, 2 x 60.4 ohm, 4.7 nF
+  [PASS] resistor power, always dominant: 48 mW each (0603, 100 mW)
+  bus load with the board A jumper fitted: 60.4 ohm
+  [PASS] loop delay against the 2 Mbit/s sample point: 190 + 22 = 212 ns < 400 ns; TDC stays on
+  [PASS] TXD dominant timeout: 1.2 ms min against 34 us (17 dominant bits at 500 kbit/s)
+7. VTREF through 1 kohm
+  [PASS] board A still sees a valid VTREF: 3.218 V > 2.916 V (highest rising threshold)
+  [PASS] short at the port: 3.3 mA from the robot 3V3, 11 mW
+8. PLUG_DET, 10 kohm to 3V3, 1 kohm in series, 100 nF at the STM32 pin
+  [PASS] low level when plugged: 0.30 V < 0.99 V
+  plug: 91 us, unplug: 1 ms; firmware must still debounce 50 ms
+9. NRST, 10 kohm to VTREF (Nucleo side), 100 ohm in series, C66 = 100 nF on the Nucleo
+  water or dirt resets the robot below 21 kohm with the internal pull-up only, below 3.6 kohm with 10 kohm added
+  [PASS] board A can still pull NRST low: 65 mV (150 ohm in the path, assumption)
+  fall time 36 us, release to 0.7 VDD 1.0 ms; hold reset for 1 ms or more
+10. SWD wire length, STM32 to ESP32 (read direction, sample half a clock after the edge)
+     1 MHz: half clock   500 ns, longest wire by timing  26.2 m
+     4 MHz: half clock   125 ns, longest wire by timing   5.0 m
+     8 MHz: half clock    62 ns, longest wire by timing   1.5 m
+    10 MHz: half clock    50 ns, longest wire by timing   0.8 m
+  [PASS] 4 MHz over the planned wiring: 1.50 m planned, 62 ns of 125 ns
+  10 MHz over the planned wiring needs 62 ns of 50 ns: not guaranteed
+  a wire longer than 23 cm acts as a transmission line at 2.5 ns edges: ground next to each signal is needed
+RESULT: all checks pass

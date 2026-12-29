@@ -128,5 +128,28 @@ tr_edge = 2.5
 print(f"  a wire longer than {tr_edge/(2*TPD)*100:.0f} cm acts as a transmission line at {tr_edge} ns edges: "
       "ground next to each signal is needed")
 
+print("11. STM32 clock from the 25 MHz crystal X2, same speeds as today")
+for name, now, new, mhz in (("PLL1 VCO", 64 / 4 * 25, 25 / 2 * 32, 400), ("PLL2 VCO", 64 / 4 * 10, 25 / 5 * 32, 160)):
+    check(name, now == new == mhz, f"{now:.0f} MHz from HSI, {new:.0f} MHz from HSE")
+check("FDCAN clock = PLL1 VCO / 8", 25 / 2 * 32 / 8 == 50, f"{25 / 2 * 32 / 8:.0f} MHz")
+
+print("12. FDCAN2 message RAM and delay compensation")
+RAM1, OFFSET = 1 + 4 + 8 * 4, 128                    # words: FDCAN1 on SFF and ATT: 1 filter, 1 Rx, 8 Tx of 8 bytes
+RAM2 = 2 + 32 * 18 + 16 * 18                         # 2 filters, 32 Rx and 16 Tx elements of 64 bytes
+check("FDCAN2 starts behind FDCAN1", RAM1 <= OFFSET, f"FDCAN1 ends at word {RAM1}, FDCAN2 starts at {OFFSET}")
+check("FDCAN2 fits", OFFSET + RAM2 <= 2560, f"{RAM2} words, ends at {OFFSET + RAM2} of 2560")
+delay = 212 / 20 + 20                                # loop delay of section 6 in 20 ns quanta + TDCO
+check("delay compensation in range", delay < 127 and delay < 6 * 25, f"{delay:.0f} quanta, limits 127 and 150")
+
+print("13. Firmware update over CAN FD, 500 kbit/s / 2 Mbit/s, 64-byte frames (estimate, 20 % stuff bits)")
+frame = (17 * 1.2 + 12) / 500e3 + ((5 + 64 * 8) * 1.2 + 31) / 2e6     # arbitration + end of frame, data phase
+size = (896 + 768) * 1024
+bus, prog = size / 63 * frame, size / 32
+print(f"  one frame {frame * 1e6:.0f} us; both images at full size ({size // 1024} KB): {bus:.0f} s on the bus")
+print(f"  flash: 13 sectors erased in 13 to 26 s, programmed in {prog * 100e-6:.0f} to {prog * 200e-6:.0f} s (datasheet table 52, x64)")
+words = 63 / 32
+check("programming keeps up with the bus, typical", words * 100e-6 < frame, f"{words * 100:.0f} us against {frame * 1e6:.0f} us per frame")
+print(f"  slowest flash: {words * 200:.0f} us per frame, no margin: the bootloader needs a buffer and flow control")
+
 print("RESULT:", "FAIL " + ", ".join(fails) if fails else "all checks pass")
 sys.exit(bool(fails))

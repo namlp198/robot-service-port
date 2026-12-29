@@ -9,6 +9,8 @@ Trạng thái: đã duyệt Cổng 4 và xuất file sản xuất. **Chưa đặ
 - [Bốn lớp đồng](outputs/board-copper.pdf), [kết quả DRC](outputs/drc.rpt), [review độc lập](docs/review.md)
 - [File sản xuất](docs/fabrication.md)
 - Ảnh: [mặt trên](outputs/board-top.png), [mặt dưới](outputs/board-bottom.png), [3D](outputs/board-3d.png)
+- [**Lắp vào robot**](docs/robot-service-port.md), [bring-up](docs/bringup.md)
+- [Yêu cầu bootloader CAN FD](docs/can-fd-bootloader-requirements.md), [yêu cầu firmware](docs/firmware-requirements.md)
 - [Yêu cầu, điểm mâu thuẫn, câu hỏi còn mở](docs/requirements.md)
 - [Linh kiện](docs/parts.md), [đối chiếu số chân](docs/pin-crosscheck.md)
 - [Tính toán](docs/calculations.md), [kết quả script](docs/calc-output.txt)

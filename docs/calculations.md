@@ -62,3 +62,20 @@ Dây dự kiến từ STM32 tới ESP32 dài 1.5 m, gồm 1 m cáp máy.
 - **Đề xuất:** cáp CN5 → board B tối đa 15 cm, board B → ổ PT tối đa 15 cm. Bắt đầu ở 1 MHz, làm việc ở 4 MHz. 10 MHz không bảo đảm.
 - Định thời không phải giới hạn chính. Dây dài hơn khoảng 23 cm bắt đầu phản xạ và nhiễu chéo với cạnh 2.5 ns, nên mỗi dây SWDIO, SWCLK, SWO phải xoắn với một dây GND.
 - Giả định: 5.5 ns/m, 60 pF/m, 60 pF cố định, ngõ ra 113 Ω (gồm 33 Ω trên mỗi board), ESP32 cần 10 ns.
+
+## 7. Clock, Message RAM và thời gian nạp
+
+Dùng cho hai tài liệu yêu cầu firmware. Script mục 11, 12, 13.
+
+| Đại lượng | Kết quả | Giới hạn |
+|---|---|---|
+| PLL1 VCO từ X2 25 MHz (M 2, N 32) | 400 MHz, như hiện nay | - |
+| PLL2 VCO từ X2 (M 5, N 32) | 160 MHz, như hiện nay | - |
+| Message RAM của FDCAN2 | word 128 tới 994 | 2560 word |
+| Bù trễ transceiver | 31 đơn vị | 127 |
+| Một khung 64 byte | 390 µs | - |
+| Truyền 1664 KB | 11 s | - |
+| Xóa 13 sector | 13–26 s | - |
+| Ghi flash cho mỗi khung | 197 µs, chậm nhất 394 µs | 390 µs |
+
+Ghi chậm nhất không kịp tốc độ bus, nên bootloader cần bộ đệm và điều khiển luồng. Giả định: 20 % bit nhồi, chưa tính giao thức.

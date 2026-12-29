@@ -51,4 +51,17 @@
   [PASS] 4 MHz over the planned wiring: 1.50 m planned, 69 ns of 125 ns
   10 MHz over the planned wiring needs 69 ns of 50 ns: not guaranteed
   a wire longer than 23 cm acts as a transmission line at 2.5 ns edges: ground next to each signal is needed
+11. STM32 clock from the 25 MHz crystal X2, same speeds as today
+  [PASS] PLL1 VCO: 400 MHz from HSI, 400 MHz from HSE
+  [PASS] PLL2 VCO: 160 MHz from HSI, 160 MHz from HSE
+  [PASS] FDCAN clock = PLL1 VCO / 8: 50 MHz
+12. FDCAN2 message RAM and delay compensation
+  [PASS] FDCAN2 starts behind FDCAN1: FDCAN1 ends at word 37, FDCAN2 starts at 128
+  [PASS] FDCAN2 fits: 866 words, ends at 994 of 2560
+  [PASS] delay compensation in range: 31 quanta, limits 127 and 150
+13. Firmware update over CAN FD, 500 kbit/s / 2 Mbit/s, 64-byte frames (estimate, 20 % stuff bits)
+  one frame 390 us; both images at full size (1664 KB): 11 s on the bus
+  flash: 13 sectors erased in 13 to 26 s, programmed in 5 to 11 s (datasheet table 52, x64)
+  [PASS] programming keeps up with the bus, typical: 197 us against 390 us per frame
+  slowest flash: 394 us per frame, no margin: the bootloader needs a buffer and flow control
 RESULT: all checks pass

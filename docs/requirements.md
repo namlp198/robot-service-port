@@ -90,4 +90,9 @@ Không thêm: bus switch ngắt SWD và NRST khi chưa cắm máy. Nó bảo v�
 
 ## 5. Chuyển sang giai đoạn sau
 
-`docs/robot-service-port.md` (hướng dẫn cho đội robot), `docs/can-fd-bootloader-requirements.md` và yêu cầu firmware chưa viết.
+Đã viết: [hướng dẫn lắp vào robot](robot-service-port.md), [bring-up](bringup.md), [yêu cầu bootloader CAN FD](can-fd-bootloader-requirements.md), [yêu cầu firmware](firmware-requirements.md).
+
+Hai mâu thuẫn mới, chưa quyết:
+
+1. Brief yêu cầu ngắt nguồn motor bằng phần cứng trước khi debug hoặc nạp. Robot hiện chưa có cách ngắt này.
+2. Brief muốn cứu robot qua SWD. Theo kế hoạch fwhub, robot xuất xưởng ở RDP 1, nên nạp qua SWD sẽ xóa cả khóa robot.

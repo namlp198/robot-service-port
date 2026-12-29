@@ -20,27 +20,28 @@ fails = 0
 NEAR = [
     ("CAN ESD to J1, CANH", "D4.1", "J1.3", 7.0),
     ("CAN ESD to J1, CANL", "D4.2", "J1.11", 5.0),
-    ("CAN transceiver to J1", "U1.6", "J1.11", 20.0),
+    ("CAN choke position to J1", "L1.3", "J1.11", 14.0),
+    ("CAN choke position to transceiver", "U1.6", "L1.2", 3.0),
     ("CAN transceiver: 100 nF at VCC", "C1.1", "U1.3", 2.0),
     ("CAN transceiver: 100 nF at VIO", "C2.1", "U1.5", 2.0),
     ("CAN transceiver: 10 uF", "C3.1", "U1.3", 5.0),
-    ("CAN transceiver: series resistor RXD", "R3.1", "U1.4", 2.0),
+    ("CAN transceiver: series resistor RXD", "R3.2", "U1.4", 2.0),
     ("CAN transceiver: pull-up on STB", "R2.2", "U1.8", 2.0),
     ("Termination: CANH side to ESD", "R6.1", "D4.1", 3.0),
-    ("Termination: CANL side to ESD", "R7.2", "D4.2", 3.0),
+    ("Termination: CANL side to ESD", "R7.1", "D4.2", 3.0),
     ("Signal ESD to J1, SWDIO", "D5.1", "J1.8", 5.0),
     ("Signal ESD to J1, SWCLK", "D5.2", "J1.16", 3.0),
     ("Signal ESD to J1, SWO", "D5.4", "J1.6", 6.0),
     ("Signal ESD to J1, NRST", "D5.5", "J1.14", 4.0),
     ("Signal ESD to J1, PLUG_DET", "D6.2", "J1.10", 3.0),
     ("Signal ESD to J1, VTREF", "D6.1", "J1.12", 6.0),
-    ("PLUG_DET: series resistor behind the ESD array", "R15.2", "D6.9", 2.0),
+    ("PLUG_DET: series resistor behind the ESD array", "R15.2", "D6.2", 3.0),
     ("SWD: series resistor SWDIO to J4", "R8.1", "J4.2", 4.0),
     ("SWD: series resistor SWCLK to J4", "R9.1", "J4.4", 4.0),
     ("SWD: series resistor SWO to J4", "R10.1", "J4.6", 4.0),
     ("SWD: series resistor NRST to J4", "R11.1", "J4.10", 4.0),
     ("24 V: fuse to J2", "F1.1", "J2.1", 8.0),
-    ("24 V: TVS to J1", "D1.1", "J1.1", 8.0),
+    ("24 V: TVS to J1", "D1.2", "J1.1", 8.0),
     ("PLUG_DET: filter capacitor to J3", "C5.1", "J3.8", 10.0),
 ]
 # 60 V nets: smallest gap between their pads and any other pad.
@@ -75,8 +76,9 @@ def report(ok, text):
 
 
 for what, a, b, limit in NEAR:
-    value = gap(a, b)
-    report(value <= limit, f"{what}: {a} to {b} {value:.1f} mm (limit {limit})")
+    value, nets = gap(a, b), {p.GetNetname() for p in pads(a) + pads(b)}
+    report(value <= limit and len(nets) == 1, f"{what}: {a} to {b} {value:.1f} mm (limit {limit})"
+           + (f", but the pins are on different nets: {sorted(nets)}" if len(nets) > 1 else ""))
 hot = [p for f in parts.values() for p in f.Pads() if p.GetNetname() in VIN_NETS]
 cold = [p for f in parts.values() for p in f.Pads() if p.GetNetname() not in VIN_NETS and p.IsOnLayer(pcbnew.F_Cu)
         and p.GetNumber()]

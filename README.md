@@ -2,11 +2,12 @@
 
 Board B: cổng dịch vụ lắp trong robot, cặp với máy chẩn đoán board A (`robot-service-probe`).
 
-Trạng thái: đang ở Cổng 4. Đã đi dây và review độc lập. **Chưa xuất file sản xuất**, chưa thử trên phần cứng.
+Trạng thái: đã duyệt Cổng 4 và xuất file sản xuất. **Chưa đặt hàng**, chưa thử trên phần cứng.
 
 - [Schematic PDF](outputs/schematic.pdf), [kết quả ERC](outputs/erc.rpt)
 - [Đặt linh kiện, stackup, luật thiết kế](docs/layout.md), [bản vẽ có tên linh kiện](outputs/board-placement.pdf)
 - [Bốn lớp đồng](outputs/board-copper.pdf), [kết quả DRC](outputs/drc.rpt), [review độc lập](docs/review.md)
+- [File sản xuất](docs/fabrication.md)
 - Ảnh: [mặt trên](outputs/board-top.png), [mặt dưới](outputs/board-bottom.png), [3D](outputs/board-3d.png)
 - [Yêu cầu, điểm mâu thuẫn, câu hỏi còn mở](docs/requirements.md)
 - [Linh kiện](docs/parts.md), [đối chiếu số chân](docs/pin-crosscheck.md)
@@ -31,6 +32,7 @@ Cần KiCad 10 và Python 3 có PyYAML.
 | `node checks/impedance.mjs` | Trở kháng cặp CAN |
 | `<python của KiCad> checks/check_placement.py` | Đo khoảng cách linh kiện |
 | `python checks/check_bom.py` | Mã nhà sản xuất và mã LCSC |
+| `python checks/check_fab.py` | Dựng lại net từ Gerber, so với schematic; so BOM và vị trí lắp (cần Node.js) |
 | `python checks/calc.py` | Tính toán |
 
-Schematic do `tools/gen_schematic.py` vẽ, board do `tools/gen_board.py` dựng và `tools/route_board.py` đi dây. Chạy lại script sẽ **ghi đè** mọi sửa đổi làm bằng tay trong KiCad.
+Schematic do `tools/gen_schematic.py` vẽ, board do `tools/gen_board.py` dựng và `tools/route_board.py` đi dây. Chạy lại script sẽ **ghi đè** mọi sửa đổi làm bằng tay trong KiCad. `tools/export_fab.py` tạo lại file sản xuất.

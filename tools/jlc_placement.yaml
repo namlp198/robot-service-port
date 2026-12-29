@@ -1,0 +1,15 @@
+# Difference between the KiCad footprint and the JLCPCB part library, per MPN.
+# turn: degrees counter-clockwise, added to the KiCad angle.
+# shift: origin of the JLCPCB part in the KiCad footprint at 0 degrees, mm, y up.
+# Parts that are not listed have the same angle and origin.
+#
+# Pad positions compared on 2026-12-29 with the JLCEDA/EasyEDA Official Library
+# (https://lceda.cn/, https://easyeda.com). D2: the library, like KiCad, has the cathode
+# on the left at 0 degrees; only the LED datasheet numbers the anode as 1.
+TPD4E05U06DQAR: {turn: 270}
+ESD2CANFD24DBZR: {turn: 270}
+TCAN3413DR: {turn: 270}
+43045-1600: {turn: 180, shift: [10.5, -1.5]}
+43045-0200: {turn: 180, shift: [0, -1.5]}
+B08B-XASK-1-A: {turn: 180, shift: [8.75, 0]}
+FTSH-105-01-L-DV-K: {turn: 270}

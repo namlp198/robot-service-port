@@ -67,5 +67,4 @@ PLUG_DET chạy ở B.Cu qua vùng CAN, không đi giữa hai dây CAN.
 ## 6. Còn mở
 
 - Ảnh 3D: J1, J2, J3 và đế cầu chì là khối đơn giản, vì thư viện trên máy không có model. Không dùng để thiết kế vỏ hay giá đỡ.
-- D2: kiểm góc xoay khi xuất pick-and-place, vì datasheet LED đánh số chân ngược với footprint.
 - Bản đã sửa sau [review](review.md) chưa được review lần hai.

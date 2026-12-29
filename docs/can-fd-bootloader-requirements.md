@@ -9,7 +9,9 @@ Nguồn: RM0399 Rev 5, datasheet DS12919 Rev 3, AN2606 Rev 71, UM2408 Rev 6, err
 - Bootloader có sẵn trong ROM chỉ nhận FDCAN ở PH13 và PH14 (AN2606 bảng 145). Gói LQFP144 trên Nucleo không có hai chân này (datasheet hình 6).
 - Robot xuất xưởng ở RDP 1. Nạp qua SWD buộc phải xóa toàn bộ flash, mất cả khóa robot. Bootloader trong flash ghi được firmware mới mà **không phải hạ RDP** (RM0399 mục 4.5.3: ở mức 1, khi không có debugger, mọi thao tác đọc, ghi, xóa của chương trình đều được phép).
 
-Bootloader được nạp lần đầu qua SWD.
+Bootloader được nạp lần đầu qua SWD, bằng Flash Station và trước khi bật RDP 1.
+
+Đã quyết: với robot RDP 1, CAN FD là đường nạp **duy nhất** qua cổng dịch vụ ([requirements.md](requirements.md) mục 1.4). Bootloader hỏng thì phải mở robot và dùng Flash Station, nên BL-02 và mục 5 là yêu cầu quan trọng nhất của tài liệu này.
 
 ## 2. Phân vùng flash
 
@@ -126,7 +128,7 @@ Thời gian ước tính cho cả hai ảnh ở kích thước tối đa (1664 K
 - **BL-71** **Không có lệnh đọc bộ nhớ tùy ý.** Không bao giờ trả ra nội dung vùng `0x081E0000`.
 - **BL-72** Phải xác thực trước khi xóa. Sai ba lần thì khóa 10 giây. Không dùng một mật khẩu chung cho mọi robot. Cách cấp khóa cho máy hoặc laptop chưa chốt.
 - **BL-73** Mất kết nối 5 giây: hủy phiên, ở lại bootloader, chờ nạp lại từ đầu.
-- **BL-74** Đọc được phiên bản bootloader, phiên bản ứng dụng, model, mã chip, lý do ở lại bootloader, trạng thái nguồn motor, mức RDP.
+- **BL-74** Đọc được, **không cần xác thực**, phiên bản bootloader, phiên bản ứng dụng, model, mã chip, lý do ở lại bootloader, trạng thái nguồn motor, mức RDP. Máy chẩn đoán dựa vào mức RDP này để từ chối SWD.
 
 ## 10. Ảnh hưởng tới các repo khác
 

@@ -50,6 +50,19 @@ Nguồn: UM2408 bảng 19, MB1363 D-01 trang 5.
 - **SB11:** UM2408 nói phải gỡ mới dùng được PB6 trên morpho. Theo schematic, SB11 chỉ nối PB6 ra CN10-14, SB15 mặc định hở. Vậy dùng CN12 thì để SB11 cũng được, miễn không cắm gì vào CN10-14. Dùng CN10-14 thì **phải giữ** SB11.
 - STM32 cần chạy bằng thạch anh ngoài (X2, chưa gắn sẵn) thì CAN FD mới đủ chính xác. Xem tài liệu board A mục 1.3.
 
+### 1.4 Robot xuất xưởng khóa đọc flash (RDP 1)
+
+Brief muốn cứu robot qua SWD. Theo kế hoạch fwhub, robot xuất xưởng ở RDP 1. Khi đó debugger kết nối làm robot dừng, và nạp qua SWD phải xóa toàn bộ flash, gồm cả khóa robot.
+
+**Quyết định, 2026-12-29:**
+
+- Robot ở RDP 1 chỉ được chẩn đoán và nạp qua **CAN FD**.
+- **Máy chẩn đoán từ chối SWD khi robot ở RDP 1.** Không có cách bỏ qua.
+- Khi bootloader hỏng, cứu robot bằng **Flash Station** và ST-LINK, vì Flash Station ghi lại được khóa robot.
+- SWD qua cổng dịch vụ chỉ dùng cho robot phát triển ở RDP 0.
+
+Không đổi schematic hay board. Chi tiết: [robot-service-port.md](robot-service-port.md) mục 7, [firmware-requirements.md](firmware-requirements.md) mục 3.2.
+
 ## 2. Yêu cầu và cách đáp ứng
 
 | Yêu cầu của đề bài | Cách làm |
@@ -92,7 +105,4 @@ Không thêm: bus switch ngắt SWD và NRST khi chưa cắm máy. Nó bảo v�
 
 Đã viết: [hướng dẫn lắp vào robot](robot-service-port.md), [bring-up](bringup.md), [yêu cầu bootloader CAN FD](can-fd-bootloader-requirements.md), [yêu cầu firmware](firmware-requirements.md).
 
-Hai mâu thuẫn mới, chưa quyết:
-
-1. Brief yêu cầu ngắt nguồn motor bằng phần cứng trước khi debug hoặc nạp. Robot hiện chưa có cách ngắt này.
-2. Brief muốn cứu robot qua SWD. Theo kế hoạch fwhub, robot xuất xưởng ở RDP 1, nên nạp qua SWD sẽ xóa cả khóa robot.
+Còn một mâu thuẫn chưa quyết: brief yêu cầu ngắt nguồn motor bằng phần cứng trước khi debug hoặc nạp. Robot hiện chưa có cách ngắt này.

@@ -11,7 +11,7 @@ Dành cho đội thiết kế robot. Cổng gồm ổ PT trên vỏ robot, board
 | 3 | Đường 24 V của cổng **còn điện khi nguồn motor đã ngắt** | Chưa xác nhận |
 | 4 | Cầu chì trên dây + **ngay tại converter** | Chưa xác nhận |
 | 5 | STM32 chạy bằng thạch anh X2, không phải HSI | Chưa làm |
-| 6 | Chọn cách dùng SWD khi flash đã khóa đọc (RDP 1) | Chưa quyết, xem mục 7 |
+| 6 | Mở được vỏ để tháo JP1 và cắm USB vào ST-LINK (CN1) của Nucleo, dùng khi cứu robot bằng Flash Station (mục 7) | Chưa xác nhận |
 
 Thiếu mục 1 hoặc 3 thì không có trạng thái nào vừa an toàn vừa nạp được firmware.
 
@@ -149,11 +149,15 @@ Theo kế hoạch fwhub, robot xuất xưởng ở **RDP 1**. Theo RM0399 mục 
 
 | Robot | Dùng được qua cổng |
 |---|---|
-| RDP 1 (xuất xưởng) | Chẩn đoán và nạp qua CAN FD. **Không cắm SWD** |
-| RDP 0 (phát triển) | Tất cả |
-| Hỏng cả bootloader | Flash Station và ST-LINK, vì phải ghi lại khóa robot |
+| RDP 1 (xuất xưởng) | Chẩn đoán và nạp qua CAN FD. **Máy từ chối SWD** |
+| RDP 0 (phát triển) | Chẩn đoán, nạp qua CAN FD, debug và nạp qua SWD |
+| RDP 1, hỏng cả bootloader | Không cứu được qua cổng. Dùng Flash Station và ST-LINK, vì phải ghi lại khóa robot |
 
-Trên Nucleo, dùng Flash Station phải tháo JP1. Đây là mâu thuẫn với mục đích "cứu robot qua SWD" của máy chẩn đoán. Cần quyết định: chấp nhận như bảng trên, hay thêm chức năng ghi lại khóa vào máy.
+Đã quyết ngày 2026-12-29, xem [requirements.md](requirements.md) mục 1.4.
+
+**Khi dùng Flash Station:** ngắt nguồn motor, rút máy chẩn đoán, tháo JP1, giữ nguồn ngoài của Nucleo đang bật rồi mới cắm USB vào ST-LINK. Xong thì gắn lại JP1 và kiểm robot khởi động đúng.
+
+Máy vẫn cắm vào robot RDP 1 bình thường. Dây SWD có sẵn trong cổng, nhưng firmware của máy giữ chúng ở trở kháng cao.
 
 ## 8. Sử dụng
 

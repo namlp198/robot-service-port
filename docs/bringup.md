@@ -71,11 +71,12 @@ Tắt nguồn, nối J4 → CN5 và J3 → Nucleo theo [robot-service-port.md](r
 
 1. Cấp nguồn. Nucleo không bị reset. TP9 (`VTREF`) là 3.3 V.
 2. Cắm board A vào J1 bằng dây và cáp thật. TP9 khoảng 3.2 V. Nucleo không bị reset lúc cắm và rút, thử 20 lần.
-3. Kết nối SWD ở **1 MHz**. Đọc IDCODE, dừng và chạy **CM7**, đọc RAM, rồi **CM4**.
-4. Tăng lên 4 MHz. 10 MHz không bảo đảm với chiều dài dây này.
-5. SWO: chuỗi đã biết trong 5 phút, không mất ký tự.
-6. **Nạp lặp 50 lần**, mỗi lần đọc lại so sánh và kiểm target có chạy. Yêu cầu 50/50.
-7. NRST: board A giữ reset từ 1 ms trở lên. Đo TP8: mức thấp dưới 0.1 V.
+3. CAN chưa chạy nên máy không đọc được mức RDP: xác nhận riêng trên máy rằng đây là board phát triển (PR-05). Chỉ làm khi đã đo RDP 0 ở mục 4 bước 1.
+4. Kết nối SWD ở **1 MHz**. Đọc IDCODE, dừng và chạy **CM7**, đọc RAM, rồi **CM4**.
+5. Tăng lên 4 MHz. 10 MHz không bảo đảm với chiều dài dây này.
+6. SWO: chuỗi đã biết trong 5 phút, không mất ký tự.
+7. **Nạp lặp 50 lần**, mỗi lần đọc lại so sánh và kiểm target có chạy. Yêu cầu 50/50.
+8. NRST: board A giữ reset từ 1 ms trở lên. Đo TP8: mức thấp dưới 0.1 V.
 
 UART: cổng này không có, vì J1 chân 5 và 13 để trống. Chỉ thử UART trên board A theo bring-up của nó.
 
@@ -118,7 +119,7 @@ Chỉ làm khi mọi bước trên đạt.
 3. Đo cáp J2 trước khi cắm: khoảng 24 V, đúng cực, **còn điện khi nguồn motor đã ngắt**.
 4. Kiểm từng dây từ ổ PT tới J1 theo [robot-service-port.md](robot-service-port.md) mục 5. Từ `VIN` tới mọi chân khác không thông.
 5. Làm checklist bàn giao ở mục 9 của tài liệu đó.
-6. Lặp lại mục 5 bước 1–3 và mục 6 bước 4 trong robot. Chạy động cơ khi thử CAN chỉ khi robot đã kê chắc và có người ở nút dừng.
+6. Trong robot, lặp lại mục 5 bước 1, 2 và mục 6 bước 4. Robot RDP 0: thêm mục 5 bước 4. Robot RDP 1: thử mở SWD, máy phải **từ chối** và robot vẫn chạy. Chạy động cơ khi thử CAN chỉ khi robot đã kê chắc và có người ở nút dừng.
 
 ## 9. Bảng ghi
 

@@ -11,7 +11,7 @@ Chỉ là yêu cầu, chưa có code. Gồm firmware ứng dụng của robot (S
 | Chẩn đoán: đọc trạng thái, đọc lỗi | Luôn luôn, kể cả khi robot đang chạy |
 | Xóa lỗi | Khi robot đứng yên |
 | Nạp qua CAN FD | Sau khi nhấn nút ARM trên máy **và** nguồn motor đã ngắt |
-| Debug, nạp qua SWD | Sau khi nhấn nút ARM, nguồn motor đã ngắt, **và** robot ở RDP 0 |
+| Debug, nạp qua SWD | Sau khi nhấn nút ARM, nguồn motor đã ngắt, **và** robot ở RDP 0. RDP 1: luôn từ chối |
 
 Máy và cổng dịch vụ **không phải chức năng an toàn**. Không có lệnh nào qua cổng này được làm robot chuyển động, bật van hoặc nhả khóa driver.
 
@@ -60,7 +60,7 @@ Máy và cổng dịch vụ **không phải chức năng an toàn**. Không có 
 
 ### 2.4 Dữ liệu chẩn đoán
 
-- **RB-30** Trả được ít nhất:
+- **RB-30** Trả được ít nhất các mục dưới. Mức RDP phải đọc được **không cần xác thực**, vì máy cần nó để từ chối SWD:
   - Phiên bản, commit, `product_id`, `model_id` của cả hai lõi, lấy từ `g_fw_info`.
   - Mã chip, **mức RDP**, nguồn clock đang dùng, lý do reset lần trước.
   - Trạng thái nguồn motor, mức PC10, trạng thái dừng khẩn.
@@ -91,9 +91,18 @@ Farpatch, cấu hình "Custom PCB", lo phần SWD, SWO, UART và Wi-Fi. **Phải
 - **PR-02** Tự khóa lại sau **10 phút** không hoạt động, khi rút máy, khi mất Wi-Fi quá 30 giây, và khi khởi động lại. Không khóa giữa lúc đang ghi flash.
 - **PR-03** Đèn đỏ sáng suốt thời gian ARMED.
 - **PR-04** Khi chưa ARMED: SWDIO, SWCLK ở trở kháng cao, NRST nhả. **Không tự dò SWD** lúc khởi động hay khi cắm máy. Phần cứng không chặn thay: bus switch tự nối khi `VTREF` hợp lệ.
-- **PR-05** Trước khi mở SWD: đọc mức RDP và trạng thái nguồn motor qua CAN. RDP 1 thì **từ chối**, vì chỉ kết nối cũng làm firmware robot dừng. Không đọc được qua CAN thì yêu cầu người dùng xác nhận bằng một bước riêng.
+- **PR-05** Trước khi mở SWD: đọc mức RDP và trạng thái nguồn motor qua CAN, từ ứng dụng hoặc bootloader. Xử lý theo mức RDP:
+
+| Mức RDP đọc được | Máy phải làm |
+|---|---|
+| RDP 0 | Cho mở SWD khi đủ điều kiện ARM và nguồn motor đã ngắt |
+| **RDP 1** | **Từ chối, không phát xung nào lên SWD.** Không có cách bỏ qua, kể cả khi đã ARMED. Báo: dùng CAN FD, hoặc Flash Station nếu bootloader hỏng |
+| Không đọc được | Mặc định từ chối. Chỉ mở khi người dùng xác nhận riêng, cho từng lần cắm, rằng đây là board phát triển chưa khóa flash |
+
 - **PR-06** Không cung cấp lệnh hạ RDP hoặc xóa toàn chip. Lệnh này xóa cả khóa robot. Việc đó dành cho Flash Station.
 - **PR-07** Giao diện luôn hiện: `DISABLE MOTOR POWER BEFORE DEBUG` khi ARMED.
+- **PR-08** Khi mở SWD theo dòng "Không đọc được": việc đầu tiên sau khi kết nối là đọc mức RDP từ `FLASH_OPTSR_CUR`. Nếu là RDP 1 thì ngắt SWD ngay và báo phải **tắt bật nguồn robot**. Khả năng đọc thanh ghi này qua SWD ở RDP 1: `CHƯA XÁC MINH`; đọc không được cũng xử lý như RDP 1.
+- **PR-09** Áp dụng cho mọi đường vào SWD: giao diện web, GDB, nạp file, tự dò target. Kiểm trong lớp điều khiển SWD, không chỉ ở giao diện.
 
 ### 3.3 SWD, NRST
 
@@ -137,7 +146,8 @@ Cần trước khi làm [bringup.md](bringup.md):
 | 5 | Bỏ thạch anh X2 | Robot vẫn chạy, FDCAN2 tắt, có báo lỗi |
 | 6 | Gửi lệnh nạp khi chưa nhấn ARM; khi nguồn motor còn | Bị từ chối ở cả hai phía |
 | 7 | Cắm máy, chưa nhấn ARM, đo SWCLK và SWDIO | Không có xung |
-| 8 | Robot RDP 1, thử mở SWD | Máy từ chối, robot vẫn chạy |
+| 8 | Robot RDP 1, đã ARMED, thử mở SWD qua web và GDB | Máy từ chối, không có xung trên SWCLK và SWDIO, robot vẫn chạy |
+| 8b | Rút CAN hoặc robot không trả lời, thử mở SWD | Bị từ chối cho tới khi xác nhận riêng; rút cắm lại thì phải xác nhận lại |
 | 9 | ESP32 khởi động lại, panic, treo | `CAN_STB` của máy lên cao, bus không bị giữ |
 | 10 | Để máy ARMED 10 phút | Tự khóa, đèn đỏ tắt |
 

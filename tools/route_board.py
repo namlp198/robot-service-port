@@ -63,6 +63,7 @@ APART = [(a, b, 0.6, 2.0) for a in SWCLK for b in SWO] + \
 AVOID = {"nets": ("PLUG_DET",), "layer": 0, "cost": 200, "rects": [(17.0, 22.0, 37.6, 30.5)]}
 FORCE = {}
 HOLE_KEEPOUT = 3.7                        # radius without copper around the M3 holes, F.Cu and B.Cu: screw head and washer
+HOLE_INNER = 2.6                          # the same on In1 and In2, 1 mm from the hole wall: the screw thread may cut into it
 SOLID = ("D1", "D4", "C3", "C6")
 
 
@@ -163,14 +164,14 @@ def no_pour(board, layer, x, y, half_x, half_y):
     board.Add(zone)
 
 
-def mounting_hole(board, x, y):
-    """No copper, track or via under the screw head and washer: the chassis must not touch GND."""
+def mounting_hole(board, x, y, on, radius, name):
+    """No copper, track or via near a screw: the chassis must not touch GND or +3V3."""
     zone = pcbnew.ZONE(board)
     layers = pcbnew.LSET()
-    layers.AddLayer(F)
-    layers.AddLayer(B)
+    for layer in on:
+        layers.AddLayer(layer)
     zone.SetLayerSet(layers)
-    zone.SetZoneName("M3 screw head")
+    zone.SetZoneName(name)
     zone.SetIsRuleArea(True)
     zone.SetDoNotAllowZoneFills(True)
     zone.SetDoNotAllowTracks(True)
@@ -180,7 +181,7 @@ def mounting_hole(board, x, y):
     chain = pcbnew.SHAPE_LINE_CHAIN()
     for k in range(48):
         angle = math.tau * k / 48
-        chain.Append(at(x + HOLE_KEEPOUT * math.cos(angle), y + HOLE_KEEPOUT * math.sin(angle)))
+        chain.Append(at(x + radius * math.cos(angle), y + radius * math.sin(angle)))
     chain.SetClosed(True)
     zone.Outline().AddOutline(chain)
     board.Add(zone)
@@ -257,7 +258,8 @@ def main():
         add_zone(board, nets["GND"], layer, box(0.3, 0.3, W - 0.3, H - 0.3), 0, name)
     for ref, (x, y, _) in PLACE.items():
         if ref.startswith("H"):
-            mounting_hole(board, x, y)
+            mounting_hole(board, x, y, (F, B), HOLE_KEEPOUT, "M3 screw head")
+            mounting_hole(board, x, y, (IN1, IN2), HOLE_INNER, "M3 screw thread")
     for ref in SOLID:
         for pad in board.FindFootprintByReference(ref).Pads():
             pad.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)

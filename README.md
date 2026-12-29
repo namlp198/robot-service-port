@@ -2,7 +2,7 @@
 
 Board B: cổng dịch vụ lắp trong robot, cặp với máy chẩn đoán board A (`robot-service-probe`).
 
-Trạng thái: đã duyệt Cổng 4 và xuất file sản xuất. **Chưa đặt hàng**, chưa thử trên phần cứng.
+Trạng thái: đã duyệt Cổng 4, đã xuất file sản xuất rev 0.3 (lùi đồng lớp trong quanh lỗ vít, sửa BOM). **Chưa đặt hàng**, chưa thử trên phần cứng.
 
 - [Schematic PDF](outputs/schematic.pdf), [kết quả ERC](outputs/erc.rpt)
 - [Đặt linh kiện, stackup, luật thiết kế](docs/layout.md), [bản vẽ có tên linh kiện](outputs/board-placement.pdf)

@@ -66,7 +66,7 @@ TOP_TEXT = [
 ] + [(name, 50.3, 31.25 - 2.5 * i, 0.8, 0) for i, name in
      enumerate(("3V3", "GND", "TX", "GND", "RX", "GND", "STB", "PLUG"))]
 BOTTOM_TEXT = [
-    ("ROBOT SERVICE PORT  REV 0.2", 32, 8, 1.2, 0),
+    ("ROBOT SERVICE PORT  REV 0.3", 32, 8, 1.2, 0),
     ("NOT A SAFETY DEVICE", 32, 12, 1.0, 0),
     ("24 V FROM CONVERTER ONLY\nNEVER FROM THE BATTERY", 32, 17, 1.2, 0),
     ("DO NOT CONNECT TO THE MOTOR CAN BUS", 33, 22, 1.0, 0),
@@ -291,7 +291,7 @@ def main():
     board.GetDesignSettings().SetBoardThickness(mm(1.6))
     title = board.GetTitleBlock()
     title.SetTitle("Robot service port - board B")
-    title.SetRevision("0.2")
+    title.SetRevision("0.3")
     title.SetDate("2026-12-29")
     place(board, netlist())
     outline(board)

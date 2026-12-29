@@ -67,4 +67,4 @@ PLUG_DET chạy ở B.Cu qua vùng CAN, không đi giữa hai dây CAN.
 ## 6. Còn mở
 
 - Ảnh 3D: J1, J2, J3 và đế cầu chì là khối đơn giản, vì thư viện trên máy không có model. Không dùng để thiết kế vỏ hay giá đỡ.
-- Bản đã sửa sau [review](review.md) đã được review lần hai, không có lỗi lớn. Đồng lớp trong còn cách thành lỗ M3 0.2 mm.
+- Bản đã sửa sau [review](review.md) đã được review lần hai, không có lỗi lớn. Rev 0.3 lùi đồng lớp trong ra cách thành lỗ M3 1 mm.

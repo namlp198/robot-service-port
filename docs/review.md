@@ -22,9 +22,11 @@ Ngày 2026-12-29, commit `d6566c7`, một subagent mới, cùng loại tài li�
 |---|---|---|---|
 | 1 | Nhỏ | D2: datasheet lấy chân 1 là anode, KiCad là cathode; có thể lắp ngược | **Đã kiểm từ trước**, lần đầu #4. Vẫn xem hình xem trước |
 | 2 | Nhỏ | Đảo dây J2 thì F1 không bảo vệ | **Đã biết**, lần đầu #2. Bắt buộc có cầu chì ở converter và đo cực tính |
-| 3 | Nhỏ | Đồng GND ở hai lớp trong cách thành lỗ M3 0.2 mm; ren vít có thể nối GND với khung robot, bỏ qua mạch 1 MΩ, 4.7 nF | **Đúng, chưa sửa.** Đo lại: 1.80 mm từ tâm, cả 4 lỗ, cả 2 lớp. Cần sửa board và xuất lại file. Nếu dùng bản này: vít không chạm thành lỗ |
-| 4 | Nhỏ | D3 trong BOM ghi hãng CJ, datasheet là của Semtech | **Đúng, chưa sửa.** Mã C81598 là hàng Semtech. Tra thêm: D1 cũng ghi nhầm Bourns, hàng thật là BORN. Thông số không đổi ([parts.md](parts.md)) |
+| 3 | Nhỏ | Đồng GND ở hai lớp trong cách thành lỗ M3 0.2 mm; ren vít có thể nối GND với khung robot, bỏ qua mạch 1 MΩ, 4.7 nF | **Đã sửa ở rev 0.3.** Đo trên rev 0.2: 1.80 mm từ tâm; rev 0.3: 2.59 mm, tức cách thành lỗ 1 mm. `check_routing.py` đo lại, phép đo này báo FAIL trên rev 0.2 |
+| 4 | Nhỏ | D3 trong BOM ghi hãng CJ, datasheet là của Semtech | **Đã sửa ở rev 0.3.** Mã C81598 là hàng Semtech Electronics. Tra thêm: D1 cũng ghi nhầm Bourns, hàng thật là BORN. Thông số không đổi ([parts.md](parts.md)) |
 | 5 | Nhỏ | Ghi chú cầu hàn trên schematic thiếu SB96 | **Bác bỏ.** SB96 thuộc PB7, board này không dùng |
+
+Rev 0.3 chỉ đổi những điểm trên: 444 dây và via, mọi pad và vị trí linh kiện giống rev 0.2; hình đồng hai lớp ngoài, mask, paste và file khoan không đổi. Bản này đã chạy lại mọi kiểm tra, chưa review độc lập lần ba.
 
 ## Điều reviewer không kiểm được
 

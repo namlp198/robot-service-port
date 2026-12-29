@@ -13,7 +13,7 @@ from ksch import Library, Sheet, Str, dump, uid
 
 ROOT = Path(__file__).resolve().parent.parent
 PROJECT = "robot-service-port"
-REV, DATE = "0.2", "2026-12-29"
+REV, DATE = "0.3", "2026-12-29"
 LIB = gen_library.NAME
 
 R0402 = "Resistor_SMD:R_0402_1005Metric"
@@ -94,7 +94,8 @@ def input_block(s):
     s.label("VIN", (24, 16))
     s.wire((34, 16), (34, 19.5))
     s.part("Device:D_TVS", "D1", "SMCJ60CA", 34, 21, 90, fp="Diode_SMD:D_SMC",
-           fields=mpn("Bourns", "SMCJ60CA", "C511910", "https://www.bourns.com/docs/Product-Datasheets/SMCJ.pdf"),
+           fields=mpn("BORN", "SMCJ60CA", "C511910",
+                      "https://datasheet.lcsc.com/datasheet/pdf/2fbf12c65b5205f8a570dec2e320393c.pdf?productCode=C511910"),
            rating="VRWM 60 V", texts={"Reference": (-1.0, -0.8, "right"), "Value": (-1.0, 0, "right"),
                                       "Rating": (-1.0, 0.8, "right")})
     s.gnd((34, 22.5))
@@ -107,7 +108,7 @@ def input_block(s):
            fields=mpn("Hubei KENTO", "KT-0603G", "C12624", "https://www.lcsc.com/datasheet/C12624.pdf"),
            texts={"Reference": (-1.4, -0.4, "right"), "Value": (-1.4, 0.4, "right")})
     s.part("Diode:1N4148W", "D3", "1N4148W", 51, 25.5, 270, fp="Diode_SMD:D_SOD-123",
-           fields=mpn("CJ", "1N4148W", "C81598", "https://www.lcsc.com/datasheet/C81598.pdf"),
+           fields=mpn("Semtech Electronics", "1N4148W", "C81598", "https://www.lcsc.com/datasheet/C81598.pdf"),
            texts={"Reference": (1.2, -0.4, "left"), "Value": (1.2, 0.4, "left")})
     s.gnd((43, 27), (51, 27))
     s.tp("TP1", "VIN", 56, 16)

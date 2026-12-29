@@ -1,6 +1,6 @@
-# File sản xuất, board B rev 0.2
+# File sản xuất, board B rev 0.3
 
-Xuất ngày 2026-12-29 sau khi duyệt Cổng 4. **Chưa đặt hàng, chưa gửi file cho ai.** Chưa phải bản "sẵn sàng sản xuất": xem mục 5.
+Xuất lại ngày 2026-12-29. **Không dùng bộ rev 0.2**: đồng lớp trong quá sát lỗ vít ([review.md](review.md)). So với rev 0.2 chỉ đổi hai lớp trong quanh lỗ vít, số rev in ở mặt dưới, và tên hãng trong BOM; vị trí lắp và mã LCSC giữ nguyên. **Chưa đặt hàng, chưa gửi file cho ai.** Chưa phải bản "sẵn sàng sản xuất": xem mục 5.
 
 ## 1. File trong `outputs/fab/`
 
@@ -54,7 +54,6 @@ Vẫn phải nhìn hình xem trước của JLCPCB trước khi xác nhận:
 - **Robot phải có cầu chì trên dây + tại converter.** F1 không bảo vệ khi dây J2 bị đấu ngược ([review.md](review.md) mục 2).
 - Chưa thử trên phần cứng. Nên làm ít board trước.
 - Chưa xác minh: thứ tự dây cáp FFSD-05, bản vẽ riêng của J2 (43045-0200).
-- `bom.csv` ghi sai hãng của D1 và D3; mã LCSC đúng ([review.md](review.md)).
 - Tồn kho và giá phải kiểm lại trên JLCPCB.
 - Các giả định về robot: [requirements.md](requirements.md).
 

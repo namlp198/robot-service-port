@@ -104,6 +104,17 @@ for ref in ("H1", "H2", "H3", "H4"):
     touch = [t for t in tracks + vias if min(math.hypot(p.x - c.x, p.y - c.y) for p in (t.GetStart(), t.GetEnd())) / 1e6 < 3.5 + 0.25]
     report(area < 1e-6 and not touch, f"{ref}: {area:.2f} mm2 copper area and {len(touch)} tracks or vias within 3.5 mm on the outer layers (limit 0)")
 
+# inner copper near the hole wall: the screw thread may cut into it
+INNER = 2.50
+for ref in ("H1", "H2", "H3", "H4"):
+    c = board.FindFootprintByReference(ref).GetPosition()
+    near = []
+    for layer in (pcbnew.In1_Cu, pcbnew.In2_Cu):
+        filled = [z.GetFilledPolysList(layer) for z in board.Zones() if z.IsOnLayer(layer) and not z.GetIsRuleArea()]
+        shapes = filled + [i.GetEffectiveShape(layer) for i in tracks + vias + [p for p in board.GetPads() if p.GetNumber()] if i.IsOnLayer(layer)]
+        near += [s for s in shapes if s.Collide(pcbnew.VECTOR2I(c.x, c.y), int(INNER * 1e6))]
+    report(not near, f"{ref}: {len(near)} copper items within {INNER} mm on the inner layers (limit 0)")
+
 # 5. power paths
 def polygons(net, layer):
     out = []

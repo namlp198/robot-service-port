@@ -24,7 +24,7 @@ Bốn vị trí ngoài cùng của STDC14 (1, 2, 13, 14) chỉ có pad. Cáp 14 
 
 Phương án A không mất tín hiệu nào vì chân MIPI10 1–10 chính là STDC14 3–12.
 
-**Ảnh hưởng tới board A:** cắm board A thẳng vào CN5 cũng cần cáp STDC14 → MIPI10, và UART (13, 14) không đi qua được. `bringup.md` của board A đang ghi "cắm cáp STDC14 vào CN5", cần sửa.
+**Ảnh hưởng tới board A:** cắm board A thẳng vào CN5 cũng cần cáp STDC14 → MIPI10, và UART (13, 14) không đi qua được. `bringup.md` của board A đã sửa ngày 2026-12-29.
 
 ### 1.2 CAN_STB và PLUG_DET
 

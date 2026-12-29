@@ -13,9 +13,9 @@ import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
 
-from check_netlist import ROOT
+from check_netlist import ROOT, find_cli
 
-KICAD = r"C:\Program Files\KiCad\10.0\bin\kicad-cli.exe"
+KICAD = find_cli()
 FAB, NAME = ROOT / "outputs" / "fab", "robot-service-port"
 CLOSED_JUMPERS = set()
 errors = []

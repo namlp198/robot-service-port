@@ -1,5 +1,7 @@
 # robot-service-port
 
+## Purpose
+
 Board B: cổng dịch vụ lắp trong robot, cặp với máy chẩn đoán board A (`robot-service-probe`).
 
 Trạng thái: đã duyệt Cổng 4, đã xuất file sản xuất rev 0.3 (lùi đồng lớp trong quanh lỗ vít, sửa BOM). **Chưa đặt hàng**, chưa thử trên phần cứng.
@@ -16,7 +18,9 @@ Trạng thái: đã duyệt Cổng 4, đã xuất file sản xuất rev 0.3 (lù
 - [Tính toán](docs/calculations.md), [kết quả script](docs/calc-output.txt)
 - [Sơ đồ khối](docs/block-diagram.md)
 
-## Chạy lại các phép kiểm
+## Build and run
+
+Repo phần cứng, không có bước biên dịch: "build" là chạy lại các phép kiểm dưới đây. CI chạy chúng trên mỗi push và PR ([ci.yml](.github/workflows/ci.yml)).
 
 Cần KiCad 10 và Python 3 có PyYAML.
 

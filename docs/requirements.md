@@ -2,7 +2,7 @@
 
 Nguồn: đề bài `esp32-swd-probe-kicad-prompt.md` mục 2.8, các quyết định đã duyệt của board A. Công cụ: KiCad 10.0.7 và `kicad-cli`, không có KiCad MCP.
 
-Đã duyệt ở Cổng 1: header SWD **MIPI10**, PCB **4 lớp**.
+Đã duyệt: header SWD **MIPI10**, PCB **4 lớp** (Cổng 1); board **60 × 45 mm**, 4 lỗ M3, giữ các giả định ở mục 4 (Cổng 2).
 
 ## 1. Điểm mâu thuẫn và cách xử lý
 
@@ -85,7 +85,7 @@ Không thêm: bus switch ngắt SWD và NRST khi chưa cắm máy. Nó bảo v�
 | 3 | Đường 24 V có **còn điện khi công suất motor đã ngắt** không? | Ghi thành yêu cầu cho robot. Nếu không, máy tắt đúng lúc cần chẩn đoán |
 | 4 | Bộ 24 V: còn dư 0.3 A không, có cách ly không, dòng ngắn mạch có dưới 50 A không? ATT và MFF có cùng loại không? | Giả định có, không cách ly, dưới 50 A |
 | 5 | Vỏ robot có nối với GND ở chỗ khác không? | Giữ mạch RC ở mục 3 |
-| 6 | Kích thước board và vị trí lắp trong robot | Khoảng 60 × 45 mm, 4 lỗ M3 không mạ, dùng lại stackup của board A |
+| 6 | Vị trí lắp trong robot | Mặt trên hướng ra ngoài để cắm dây và đo; dây board B → ổ PT tối đa 15 cm |
 
 ## 5. Chuyển sang giai đoạn sau
 

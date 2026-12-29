@@ -5750,7 +5750,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Connector_Molex:Molex_Micro-Fit_3.0_43045-0200_2x01_P3.00mm_Horizontal"
+		(property "Footprint" "service_port:MicroFit_43045-0200_BoardEdge"
 			(at 25.4 40.64 0)
 			(hide yes)
 			(effects

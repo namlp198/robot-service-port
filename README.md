@@ -2,9 +2,11 @@
 
 Board B: cổng dịch vụ lắp trong robot, cặp với máy chẩn đoán board A (`robot-service-probe`).
 
-Trạng thái: đang ở Cổng 2. Đã có schematic, **chưa có PCB**, chưa dùng để sản xuất.
+Trạng thái: đang ở Cổng 3. Đã có schematic và đặt linh kiện, **chưa đi dây**, chưa dùng để sản xuất.
 
 - [Schematic PDF](outputs/schematic.pdf), [kết quả ERC](outputs/erc.rpt)
+- [Đặt linh kiện, stackup, luật thiết kế](docs/layout.md), [bản vẽ có tên linh kiện](outputs/board-placement.pdf)
+- Ảnh: [mặt trên](outputs/board-top.png), [mặt dưới](outputs/board-bottom.png), [3D](outputs/board-3d.png)
 - [Yêu cầu, điểm mâu thuẫn, câu hỏi còn mở](docs/requirements.md)
 - [Linh kiện](docs/parts.md), [đối chiếu số chân](docs/pin-crosscheck.md)
 - [Tính toán](docs/calculations.md), [kết quả script](docs/calc-output.txt)
@@ -22,7 +24,9 @@ Cần KiCad 10 và Python 3 có PyYAML.
 | `python checks/test_check_netlist.py` | Cố ý nối sai trong bản sao tạm, script phải báo lỗi |
 | `python checks/check_mating.py` | J1 khớp J1 của board A (cần `../robot-service-probe`) |
 | `python checks/check_pins.py` | Số chân datasheet, symbol, pad |
+| `python checks/check_drc_full.py --placement` | DRC với mọi phép kiểm, chưa tính kết nối hở |
+| `<python của KiCad> checks/check_placement.py` | Đo khoảng cách linh kiện |
 | `python checks/check_bom.py` | Mã nhà sản xuất và mã LCSC |
 | `python checks/calc.py` | Tính toán |
 
-Schematic do `tools/gen_schematic.py` vẽ. Chạy lại script sẽ **ghi đè** mọi sửa đổi làm bằng tay trong KiCad.
+Schematic do `tools/gen_schematic.py` vẽ, board do `tools/gen_board.py` dựng. Chạy lại script sẽ **ghi đè** mọi sửa đổi làm bằng tay trong KiCad.

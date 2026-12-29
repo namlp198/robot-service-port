@@ -37,7 +37,8 @@ Các R, C nhỏ còn lại dùng lại mã của board A.
 
 ## 3. Thư viện KiCad 10.0.7
 
-- Footprint có sẵn: `Fuseholder_Littelfuse_Nano2_154x`, `Molex_Micro-Fit_3.0_43045-0200` và `-1600`, `JST_XA_B08B-XASK-1-A`.
-- Dùng lại từ board A: symbol TCAN3413, ESD2CANFD24, ACT45B, J1; footprint ACT45B và `-1600` sát mép board.
+- Footprint có sẵn: `Fuseholder_Littelfuse_Nano2_154x`, `JST_XA_B08B-XASK-1-A`.
+- Dùng lại từ board A: symbol TCAN3413, ESD2CANFD24, ACT45B, J1; footprint ACT45B và J1 sát mép board.
+- J2 là bản sao footprint KiCad `43045-0200`, chỉ cắt silkscreen ngoài mép board.
 - Tạo mới: footprint FTSH-105 theo pad 2.79 × 0.74 mm của bản vẽ Samtec (của KiCad là 2.4 mm).
 - Bảng đối chiếu số chân: [`pin-crosscheck.md`](pin-crosscheck.md).

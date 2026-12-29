@@ -76,7 +76,7 @@ class Board(Sheet):
 def input_block(s):
     s.frame(5, 6, 62, 33, "24 V INPUT, FUSE, CLAMP, LED")
     s.part("Connector_Generic:Conn_01x02", "J2", "43045-0200", 10, 16, 0, "y",
-           fp="Connector_Molex:Molex_Micro-Fit_3.0_43045-0200_2x01_P3.00mm_Horizontal",
+           fp=f"{LIB}:{gen_library.J2_FP}",
            fields=mpn("Molex", "43045-0200", "C122431", "https://www.es.co.th/Schemetic/PDF/430450200.PDF"),
            texts={"Reference": (-2, -2.2, "left"), "Value": (-2, -1.4, "left")})
     s.text("1: +24 V\n2: GND", (6.5, 18.5))

@@ -29,7 +29,7 @@
   [PASS] VCC at the transceiver, bus shorted: 3.22 V at 130 mA (limit 3.0 V)
   [PASS] share of the Nucleo regulator: 130 mA of 1300 mA
 6. CAN termination, 2 x 60.4 ohm, 4.7 nF
-  [PASS] resistor power, always dominant: 48 mW each (0603, 100 mW)
+  [PASS] resistor power, always dominant: 48 mW each (1206, 250 mW)
   bus load with the board A jumper fitted: 60.4 ohm
   [PASS] loop delay against the 2 Mbit/s sample point: 190 + 22 = 212 ns < 400 ns; TDC stays on
   [PASS] TXD dominant timeout: 1.2 ms min against 34 us (17 dominant bits at 500 kbit/s)
@@ -44,11 +44,11 @@
   [PASS] board A can still pull NRST low: 65 mV (150 ohm in the path, assumption)
   fall time 36 us, release to 0.7 VDD 1.0 ms; hold reset for 1 ms or more
 10. SWD wire length, STM32 to ESP32 (read direction, sample half a clock after the edge)
-     1 MHz: half clock   500 ns, longest wire by timing  26.2 m
-     4 MHz: half clock   125 ns, longest wire by timing   5.0 m
-     8 MHz: half clock    62 ns, longest wire by timing   1.5 m
-    10 MHz: half clock    50 ns, longest wire by timing   0.8 m
-  [PASS] 4 MHz over the planned wiring: 1.50 m planned, 62 ns of 125 ns
-  10 MHz over the planned wiring needs 62 ns of 50 ns: not guaranteed
+     1 MHz: half clock   500 ns, longest wire by timing  22.5 m
+     4 MHz: half clock   125 ns, longest wire by timing   4.2 m
+     8 MHz: half clock    62 ns, longest wire by timing   1.2 m
+    10 MHz: half clock    50 ns, longest wire by timing   0.6 m
+  [PASS] 4 MHz over the planned wiring: 1.50 m planned, 69 ns of 125 ns
+  10 MHz over the planned wiring needs 69 ns of 50 ns: not guaranteed
   a wire longer than 23 cm acts as a transmission line at 2.5 ns edges: ground next to each signal is needed
 RESULT: all checks pass

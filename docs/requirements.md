@@ -2,7 +2,9 @@
 
 Nguồn: đề bài `esp32-swd-probe-kicad-prompt.md` mục 2.8, các quyết định đã duyệt của board A. Công cụ: KiCad 10.0.7 và `kicad-cli`, không có KiCad MCP.
 
-## 1. Phải quyết định
+Đã duyệt ở Cổng 1: header SWD **MIPI10**, PCB **4 lớp**.
+
+## 1. Điểm mâu thuẫn và cách xử lý
 
 ### 1.1 CN5 của Nucleo có 10 chân, không phải 14
 
@@ -13,7 +15,7 @@ Nguồn: đề bài `esp32-swd-probe-kicad-prompt.md` mục 2.8, các quyết đ
 
 Bốn vị trí ngoài cùng của STDC14 (1, 2, 13, 14) chỉ có pad. Cáp 14 chân có cắm được hay không thì **chưa xác minh**, phải nhìn board thật.
 
-| | A. MIPI10 (đề xuất) | B. STDC14 như đề bài |
+| | A. MIPI10 (**đã chọn**) | B. STDC14 như đề bài |
 |---|---|---|
 | Header trên board B | FTSH-105-01-L-DV-K, 10 chân | FTSH-107-01-L-DV-K, 14 chân |
 | Cáp tới CN5 | FFSD-05, 10 chân, hai đầu giống nhau | Cáp chuyển STDC14 → MIPI10 (có trong bộ STLINK-V3SET) |
@@ -69,6 +71,7 @@ Header STM32 (JST XA): 1 = 3V3, 2 = GND, 3 = FDCAN2_TX, 4 = GND, 5 = FDCAN2_RX, 
 - **CAN_STB kéo lên 10 kΩ:** STM32 đang reset hoặc chưa nạp firmware thì transceiver ở standby, không làm nhiễu bus.
 - **VTREF qua 1 kΩ:** chập ở cổng chỉ lấy 3.3 mA, không kéo sập 3V3 của robot. Board A vẫn đo đúng (3.22 V).
 - **NRST kéo lên 10 kΩ về VTREF của Nucleo**, thêm 100 Ω nối tiếp. Chân NRST lộ ra ngoài vỏ, nước hoặc bụi dẫn điện có thể giữ robot ở reset. Ngưỡng điện trở rò giảm từ 21 kΩ xuống 3.6 kΩ. Không kéo về 3V3 của header STM32, vì đứt dây đó sẽ kéo NRST xuống.
+- **33 Ω nối tiếp** trên SWDIO, SWCLK, SWO: giảm phản xạ của dây và hạn dòng khi chạm chập ở cổng. Thêm ở giai đoạn schematic.
 - **SHELL:** 1 MΩ song song 4.7 nF 1 kV về GND, như board A.
 - **Nắp che** cho ổ PT khi không dùng. Nên coi là bắt buộc.
 
@@ -78,12 +81,11 @@ Không thêm: bus switch ngắt SWD và NRST khi chưa cắm máy. Nó bảo v�
 
 | # | Câu hỏi | Nếu chưa có câu trả lời |
 |---|---|---|
-| 1 | Header SWD: MIPI10 hay STDC14? (1.1) | Dùng MIPI10 |
 | 2 | Robot hiện nối dây vào Nucleo thế nào: board đế, header hàn thêm hay ổ Zio? | Board B dùng dây rời ra CN12 |
 | 3 | Đường 24 V có **còn điện khi công suất motor đã ngắt** không? | Ghi thành yêu cầu cho robot. Nếu không, máy tắt đúng lúc cần chẩn đoán |
 | 4 | Bộ 24 V: còn dư 0.3 A không, có cách ly không, dòng ngắn mạch có dưới 50 A không? ATT và MFF có cùng loại không? | Giả định có, không cách ly, dưới 50 A |
 | 5 | Vỏ robot có nối với GND ở chỗ khác không? | Giữ mạch RC ở mục 3 |
-| 6 | Kích thước và số lớp | 4 lớp, khoảng 60 × 45 mm, dùng lại stackup của board A. 2 lớp vẫn làm được |
+| 6 | Kích thước board và vị trí lắp trong robot | Khoảng 60 × 45 mm, 4 lỗ M3 không mạ, dùng lại stackup của board A |
 
 ## 5. Chuyển sang giai đoạn sau
 

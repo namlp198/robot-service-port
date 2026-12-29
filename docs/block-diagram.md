@@ -11,7 +11,7 @@ flowchart LR
     TERM <--> E1["ESD2CANFD24"]
     J3["J3 JST XA 8 chân"] <-->|"FDCAN2_TX, FDCAN2_RX, CAN_STB"| U1
     J3 -->|3V3| U1
-    J4["J4 SWD: MIPI10 đề xuất, hoặc STDC14"] <-->|"SWDIO, SWCLK, SWO, NRST"| E2["2 × TPD4E05U06"]
+    J4["J4 SWD, MIPI10"] <-->|"SWDIO, SWCLK, SWO qua 33 Ω, NRST qua 100 Ω"| E2["2 × TPD4E05U06"]
     J4 -->|"VTREF qua 1 kΩ"| E2
     E2 -->|"PLUG_DET, pull-up 10 kΩ"| J3
     J1["J1 Micro-Fit 2×8"]

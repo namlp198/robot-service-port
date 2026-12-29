@@ -34,7 +34,7 @@ Bộ ổn áp của Nucleo cấp tối đa 1300 mA cho cả board. Giả định
 ## 4. CAN FD
 
 - Trễ vòng của transceiver tối đa 190 ns, cộng 2 m cáp là 212 ns. Điểm lấy mẫu data ở 2 Mbit/s là 400 ns. Vẫn bật TDC.
-- Mỗi điện trở 60.4 Ω chịu tối đa 48 mW. Loại 0603 100 mW là đủ.
+- Mỗi điện trở 60.4 Ω chịu tối đa 48 mW. Dùng loại 1206 250 mW, cùng mã với board A.
 - Board A phải gắn jumper kết thúc để bus có 120 Ω ở cả hai đầu.
 
 ## 5. VTREF, PLUG_DET, NRST
@@ -52,13 +52,13 @@ Chiều đọc là chiều khó nhất: xung clock đi tới STM32, dữ liệu 
 
 | Tần số | Tổng dây tối đa theo định thời |
 |---|---|
-| 1 MHz | 26 m |
-| 4 MHz | 5.0 m |
-| 8 MHz | 1.5 m |
-| 10 MHz | 0.8 m |
+| 1 MHz | 22.5 m |
+| 4 MHz | 4.2 m |
+| 8 MHz | 1.2 m |
+| 10 MHz | 0.6 m |
 
 Dây dự kiến từ STM32 tới ESP32 dài 1.5 m, gồm 1 m cáp máy.
 
 - **Đề xuất:** cáp CN5 → board B tối đa 15 cm, board B → ổ PT tối đa 15 cm. Bắt đầu ở 1 MHz, làm việc ở 4 MHz. 10 MHz không bảo đảm.
 - Định thời không phải giới hạn chính. Dây dài hơn khoảng 23 cm bắt đầu phản xạ và nhiễu chéo với cạnh 2.5 ns, nên mỗi dây SWDIO, SWCLK, SWO phải xoắn với một dây GND.
-- Giả định: 5.5 ns/m, 60 pF/m, 60 pF cố định, ngõ ra 80 Ω, ESP32 cần 10 ns.
+- Giả định: 5.5 ns/m, 60 pF/m, 60 pF cố định, ngõ ra 113 Ω (gồm 33 Ω trên mỗi board), ESP32 cần 10 ns.

@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "service_port")(type "KiCad")(uri "${KIPRJMOD}/lib/service_port.pretty")(options "")(descr "Parts not in the KiCad libraries"))
+)

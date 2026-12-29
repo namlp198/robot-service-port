@@ -8,11 +8,10 @@
 |---|---|---|---|---|
 | Ổ trên vỏ robot | Amphenol PT02E-14-19S | Tiếp điểm cái, 19 vị trí, cặp với PT06E-14-19P(SR) của board A. 7.5 A mỗi tiếp điểm, từ 500 lần cắm, −55 đến 125 °C | Không có ở LCSC; khoảng 25–46 | [Amphenol PT](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6375/Amphenol%20PT%20Series%20MIL-DTL-26482%20Series%20I.pdf) |
 | J1 trên board | Molex 43045-1600 | Giống board A, cùng bảng chân | C277731 / 1219 / 1.53 | Bản vẽ SD-43045-001, đã đối chiếu ở board A |
-| J2, VIN 24 V | Molex 43045-0200 | Micro-Fit 2 chân, có khóa, 8.5 A | C122431 / 16811 / 0.42 | `CHƯA XÁC MINH` bản vẽ riêng của loại 2 chân |
+| J2, VIN 24 V | Molex 43045-0200 | Micro-Fit 2 chân, có khóa, 8.5 A | C122431 / 16811 / 0.42 | [Trang mã của Molex](https://www.es.co.th/Schemetic/PDF/430450200.PDF). Kích thước lấy từ bản vẽ họ SD-43045-001; `CHƯA XÁC MINH` bản vẽ riêng của loại 2 chân |
 | J3, tới STM32 | JST B08B-XASK-1-A | 2.5 mm, có khóa, 3 A, 250 V, −25 đến 85 °C. Khác họ với J2 nên không cắm nhầm 24 V vào 3.3 V | C491710 / 7855 / 0.19 | [JST XA](https://www.lcsc.com/datasheet/C491710.pdf) |
 | Đầu dây cho J3 | JST XAP-08V-1, SXA-001T-P0.6 | Dây 28–22 AWG | C264025, C246759 | như trên |
-| J4, SWD (đề xuất) | Samtec FTSH-105-01-L-DV-K | MIPI10, khớp CN5 của Nucleo | C5155080 / 4069 / 1.43 | [Samtec FTSH](https://suddendocs.samtec.com/catalog_english/ftsh_smt.pdf) |
-| J4, theo đề bài | Samtec FTSH-107-01-L-DV-K | STDC14 | C5307809 / 1337 / 2.88 | như trên |
+| J4, SWD | Samtec FTSH-105-01-L-DV-K | MIPI10, khớp CN5 của Nucleo | C5155080 / 4069 / 1.43 | [Samtec FTSH](https://suddendocs.samtec.com/catalog_english/ftsh_smt.pdf) |
 | Cáp J4 → CN5 | Samtec FFSD-05-D-06.00-01-N | 10 chân, 15 cm, −40 đến 105 °C. Thứ tự dây 1:1 `CHƯA XÁC MINH`, đo thông mạch trước khi cắm | khoảng 6 | [Samtec FFSD](https://suddendocs.samtec.com/catalog_english/ffsd.pdf) |
 | Cầu chì và đế | Littelfuse 0154001.DRT | 1 A chậm, 125 V DC, cắt 50 A; thay được không cần hàn. I²t 1.98 A²s, 0.225 Ω | C206909 / 1312 / 1.59 | [154](https://www.lcsc.com/datasheet/C206909.pdf), [452/454](https://www.lcsc.com/datasheet/C44669.pdf) |
 | TVS VIN | SMCJ60CA | Giống board A. So với SMCJ33CA ở mục 2 | C511910 / 7037 / 0.20 | [Bourns](https://www.bourns.com/docs/Product-Datasheets/SMCJ.pdf) |
@@ -33,10 +32,12 @@ Các R, C nhỏ còn lại dùng lại mã của board A.
 | TVS | SMCJ60CA | SMCJ33CA (kẹp 53 V) | Nếu một robot có đường nguồn 42–55 V, loại 33 V dẫn liên tục và quá nhiệt. Loại 60 V không dẫn, dùng chung mã với board A |
 | Cầu chì | 154, có đế | 0452001.MRL hàn chết | Cầu chì này đứt trước cầu chì của board A, nên phải thay được ngay tại robot |
 | Loại cầu chì | Chậm (`.DRT`) | Nhanh (`.DR`) | Chịu dòng nạp khi cắm nóng |
+| Header SWD | FTSH-105, MIPI10 | FTSH-107, STDC14 như đề bài | CN5 của Nucleo chỉ có 10 chân |
 | Header STM32 | JST XA | Micro-Fit 2×4 | Chỉ cần một dụng cụ bấm nhưng cùng họ với VIN, dễ cắm nhầm |
 
 ## 3. Thư viện KiCad 10.0.7
 
-- Footprint có sẵn: `Fuseholder_Littelfuse_Nano2_154x`, `Molex_Micro-Fit_3.0_43045-0200` và `-1600`, `JST_XA_B08B-XASK-1-A`, `PinHeader_2x05_P1.27mm_Vertical_SMD`.
-- Dùng lại từ board A: symbol TCAN3413, ESD2CANFD24, ACT45B, J1; footprint ACT45B.
-- Bảng đối chiếu số chân datasheet ↔ symbol ↔ pad làm ở giai đoạn schematic.
+- Footprint có sẵn: `Fuseholder_Littelfuse_Nano2_154x`, `Molex_Micro-Fit_3.0_43045-0200` và `-1600`, `JST_XA_B08B-XASK-1-A`.
+- Dùng lại từ board A: symbol TCAN3413, ESD2CANFD24, ACT45B, J1; footprint ACT45B và `-1600` sát mép board.
+- Tạo mới: footprint FTSH-105 theo pad 2.79 × 0.74 mm của bản vẽ Samtec (của KiCad là 2.4 mm).
+- Bảng đối chiếu số chân: [`pin-crosscheck.md`](pin-crosscheck.md).

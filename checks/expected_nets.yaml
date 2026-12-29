@@ -1,0 +1,153 @@
+# Expected connections of board B (robot-service-port).
+#
+# Written by hand from section 2.8 of the brief, docs/requirements.md (gate 1) and the
+# datasheet pin tables, BEFORE the schematic was drawn. It is never generated from the
+# schematic, and the schematic is never generated from it. When the two disagree, find
+# out which one is wrong; do not copy one onto the other.
+#
+# Pin format: REF.PIN, where PIN is the number printed in the datasheet.
+
+project: robot-service-port
+
+# J1: contact in the brief -> [header pin, net]. The header pins are those of board A,
+# docs/j1-harness.md. null = must stay open on board B.
+service_port:
+  ref: J1
+  map:
+    P1: [1, VIN]
+    P2: [9, GND]
+    "1": [3, CANH]
+    "2": [11, CANL]
+    "3": [2, GND]
+    "4": [5, null]          # UART: forbidden on board B
+    "5": [13, null]         # UART: forbidden on board B
+    "6": [4, GND]
+    "7": [8, T_SWDIO]
+    "8": [7, GND]
+    "9": [16, T_SWCLK]
+    "10": [15, GND]
+    "11": [6, T_SWO]
+    "12": [14, T_NRST]
+    "13": [12, VTREF]
+    "14": [10, PLUG_DET_J1] # GND inside board A, input here
+
+# J4: MIPI10 pin -> net. MIPI10 pin n = STDC14 pin n + 2 (UM2408 table 4, MB1363 sheet 9).
+nets:
+  # --- 24 V input ---
+  VIN_24V: [J2.1]                        # converter side of the fuse
+  VIN: [J1.1, TP1.1]                     # after the fuse
+  LED_VIN_A: []
+  GND:
+    - J1.2
+    - J1.4
+    - J1.7
+    - J1.9
+    - J1.15
+    - J2.2
+    - J3.2
+    - J3.4
+    - J3.6
+    - J4.3
+    - J4.5
+    - J4.9                               # GNDDetect: ground on the Nucleo through 100 ohm
+    - U1.2
+    - D4.3
+    - D5.3
+    - D5.8
+    - D6.3
+    - D6.8
+    - TP3.1
+    - TP4.1
+  # --- STM32 header ---
+  +3V3: [J3.1, U1.3, U1.5, TP2.1]
+  FDCAN2_TX: [J3.3, U1.1]                # PB6 drives TXD
+  FDCAN2_RX: [J3.5]                      # to PB12
+  CAN_STB: [J3.7, U1.8]                  # PC7
+  PLUG_DET: [J3.8]                       # PB15
+  # --- CAN ---
+  CAN_RXD: [U1.4]
+  CANH_X: [U1.7, L1.1]
+  CANL_X: [U1.6, L1.2]
+  CANH: [J1.3, L1.4, D4.1, TP10.1]
+  CANL: [J1.11, L1.3, D4.2, TP11.1]
+  TERM_MID: []
+  # --- SWD, Nucleo side ---
+  STM_VTREF: [J4.1]
+  STM_SWDIO: [J4.2]
+  STM_SWCLK: [J4.4]
+  STM_SWO: [J4.6]
+  STM_NRST: [J4.10]
+  # --- SWD, port side ---
+  T_SWDIO: [J1.8, D5.1, TP5.1]
+  T_SWCLK: [J1.16, D5.2, TP6.1]
+  T_SWO: [J1.6, D5.4, TP7.1]
+  T_NRST: [J1.14, D5.5, TP8.1]
+  VTREF: [J1.12, D6.1, TP9.1]
+  PLUG_DET_J1: [J1.10, D6.2, TP12.1]
+  SHELL: [J5.1]
+
+# Two-pin parts without polarity: REF: [value, net, net]
+two_pin:
+  F1: ["0154001.DRT", VIN_24V, VIN]
+  D1: [SMCJ60CA, VIN, GND]
+  R1: [22k, VIN, LED_VIN_A]
+  R2: [10k, +3V3, CAN_STB]               # standby while the STM32 is in reset
+  R3: ["33", CAN_RXD, FDCAN2_RX]
+  C1: [100n, +3V3, GND]
+  C2: [100n, +3V3, GND]
+  C3: [10u, +3V3, GND]
+  R4: ["0", CANH_X, CANH]
+  R5: ["0", CANL_X, CANL]
+  R6: ["60.4", CANH, TERM_MID]           # fixed termination, no jumper
+  R7: ["60.4", TERM_MID, CANL]
+  C4: [4.7n, TERM_MID, GND]
+  R8: ["33", STM_SWDIO, T_SWDIO]
+  R9: ["33", STM_SWCLK, T_SWCLK]
+  R10: ["33", STM_SWO, T_SWO]
+  R11: ["100", STM_NRST, T_NRST]
+  R12: [10k, STM_VTREF, STM_NRST]        # not to +3V3: a broken J3 wire must not reset the robot
+  R13: [1k, STM_VTREF, VTREF]
+  R14: [10k, +3V3, PLUG_DET]
+  R15: [1k, PLUG_DET, PLUG_DET_J1]
+  C5: [100n, PLUG_DET, GND]
+  R16: [1M, SHELL, GND]
+  C6: [4.7n, SHELL, GND]
+
+# Polarised two-pin parts: REF: [value, net of pin 1, net of pin 2]. Pin 1 = cathode.
+polarised:
+  D2: [GREEN, GND, LED_VIN_A]
+  D3: [1N4148W, LED_VIN_A, GND]          # conducts when VIN is reversed
+
+unconnected:
+  J1.5: UART into the robot, forbidden on board B (2.8)
+  J1.13: UART out of the robot, forbidden on board B (2.8)
+  J4.7: key position, no pin on the Nucleo net
+  J4.8: JTDI not used
+  D5.6: NC in the datasheet
+  D5.7: NC in the datasheet
+  D5.9: NC in the datasheet
+  D5.10: NC in the datasheet
+  D6.4: spare channel
+  D6.5: spare channel
+  D6.6: NC in the datasheet
+  D6.7: NC in the datasheet
+  D6.9: NC in the datasheet
+  D6.10: NC in the datasheet
+
+no_pins: [H1, H2, H3, H4]
+not_fitted: [L1]
+
+mpn:
+  U1: TCAN3413DR
+  F1: 0154001.DRT
+  D1: SMCJ60CA
+  D3: 1N4148W
+  D4: ESD2CANFD24DBZR
+  D5: TPD4E05U06DQAR
+  D6: TPD4E05U06DQAR
+  J1: 43045-1600
+  J2: 43045-0200
+  J3: B08B-XASK-1-A
+  J4: FTSH-105-01-L-DV-K
+  R1: 1206W4F2202T5E
+  C6: CC1206KKX7RCBB472

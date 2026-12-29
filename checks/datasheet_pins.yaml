@@ -1,0 +1,37 @@
+# Pin tables typed from the datasheets, for parts with three or more pins.
+# checks/check_pins.py compares them with the symbols and the footprint pads.
+# "page" = page of the PDF. An entry "name | symbol name" is used where the KiCad
+# symbol prints another name for the same pin.
+U1:
+  source: TI TCAN3413, D package
+  page: 3
+  pins: {1: TXD, 2: GND, 3: VCC, 4: RXD, 5: VIO, 6: CANL, 7: CANH, 8: STB}
+L1:
+  source: TDK ACT45B (windings 1-4 and 2-3)
+  page: 3
+  pins: {1: 1, 2: 2, 3: 3, 4: 4}
+D4:
+  source: TI ESD2CANFD24-Q1, DBZ package
+  page: 3
+  pins: {1: IO, 2: IO, 3: GND}
+D5:
+  source: TI TPD4E05U06, DQA package
+  page: 4
+  pins: {1: D1+, 2: D1-, 3: GND, 4: D2+, 5: D2-, 6: NC, 7: NC, 8: GND, 9: NC, 10: NC}
+J1:
+  source: Molex 43045-1600, drawing SD-43045-001; contacts from docs/j1-harness.md of board A
+  page: "-"
+  pins: {1: VIN | P1_VIN, 2: GND | 3_GND, 3: CANH | 1_CANH, 4: GND | 6_GND, 5: UART in | 4_UART_in,
+         6: SWO | 11_SWO, 7: GND | 8_GND, 8: SWDIO | 7_SWDIO, 9: GND | P2_GND, 10: PLUG_DET | 14_PLUG_DET,
+         11: CANL | 2_CANL, 12: VTREF | 13_VTREF, 13: UART out | 5_UART_out, 14: NRST | 12_NRST,
+         15: GND | 10_GND, 16: SWCLK | 9_SWCLK}
+J3:
+  source: JST XA, B08B-XASK-1-A; signal order from docs/requirements.md
+  page: 3
+  pins: {1: 3V3 | Pin_1, 2: GND | Pin_2, 3: FDCAN2_TX | Pin_3, 4: GND | Pin_4, 5: FDCAN2_RX | Pin_5, 6: GND | Pin_6,
+         7: CAN_STB | Pin_7, 8: PLUG_DET | Pin_8}
+J4:
+  source: ST UM2408 Rev 6 table 4, MIPI-10 column (STDC14 pin minus 2); MB1363 D-01 sheet 9
+  page: 17-18
+  pins: {1: T_VCC | VTref, 2: T_SWDIO | SWDIO/TMS, 3: GND, 4: T_SWCLK | SWCLK/TCK, 5: GND, 6: T_SWO | SWO/TDO,
+         7: T_JRCLK (not used) | KEY, 8: T_JTDI | NC/TDI, 9: GNDDetect, 10: T_NRST | RESET}

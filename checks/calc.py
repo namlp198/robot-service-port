@@ -66,7 +66,7 @@ check("share of the Nucleo regulator", IFAULT < 0.2 * 1.3, f"{IFAULT*1e3:.0f} mA
 print("6. CAN termination, 2 x 60.4 ohm, 4.7 nF")
 vod = 3.4
 p = (vod / 120.8) ** 2 * 60.4
-check("resistor power, always dominant", p < 0.1 * 0.6, f"{p*1e3:.0f} mW each (0603, 100 mW)")
+check("resistor power, always dominant", p < 0.25 * 0.6, f"{p*1e3:.0f} mW each (1206, 250 mW)")
 print(f"  bus load with the board A jumper fitted: {1/(1/120.8+1/120.8):.1f} ohm")
 bit_sample = 0.8 / 2e6 * 1e9
 bus = 2 * 5.5 * 2.0                          # 2 m bus, both ways
@@ -103,7 +103,7 @@ print(f"  fall time {tf*1e6:.0f} us, release to 0.7 VDD {tr*1e3:.1f} ms; hold re
 
 print("10. SWD wire length, STM32 to ESP32 (read direction, sample half a clock after the edge)")
 TPD, CPM, CFIX = 5.5, 60e-12, 60e-12         # ns/m, F/m, connectors + ESD + switch + ST-LINK: assumptions
-RDRV, TOV, TSU = 80.0, 19.0, 10.0            # driver + 33 ohm + switch (assumption), Table 119, assumption
+RDRV, TOV, TSU = 113.0, 19.0, 10.0           # driver + 33 ohm on each board + switch (assumption), Table 119, assumption
 
 
 def need(length):

@@ -106,7 +106,7 @@ Nối J2 vào nguồn lab, board A cắm ở J1. Thử lần lượt từng mứ
 
 Sau đó thử cắm nóng:
 
-1. Đặt 24 V, giới hạn 0.5 A. Cắm và rút board A 20 lần, mỗi lần chờ 2 giây.
+1. Đặt 24 V, giới hạn 0.5 A. Cắm và rút board A 20 lần, mỗi lần chờ 5 giây.
 2. Nucleo không reset, F1 không đứt. Đỉnh ở TP1 dưới 100 V, mức chịu của board A; dự kiến không quá khoảng 50 V.
 3. Lặp lại khi FDCAN1 đang chạy.
 

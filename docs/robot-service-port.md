@@ -164,7 +164,7 @@ Máy vẫn cắm vào robot RDP 1 bình thường. Dây SWD có sẵn trong cổ
 1. Dừng robot. Ngắt nguồn motor bằng công tắc phần cứng nếu định debug hoặc nạp.
 2. Mở nắp, cắm máy, khóa connector. Đèn của máy sáng.
 3. Kết nối laptop vào Wi-Fi của máy. **Không cắm USB giữa máy và laptop khi máy đang ở trên robot**, vì USB nối GND của robot với laptop.
-4. Xong thì rút máy, chờ 2 giây nếu muốn cắm lại. Đậy nắp.
+4. Xong thì rút máy, chờ 5 giây nếu muốn cắm lại. Đậy nắp.
 5. Chỉ bật lại nguồn motor sau khi đã rút máy và robot khởi động đúng.
 
 ESD đã có trên board B cho mọi tín hiệu của cổng. Robot không cần thêm.

@@ -12,7 +12,19 @@ Ngày 2026-12-29. Người review là một subagent mới, chỉ nhận mục 2
 | 6 | Nhỏ | Đường VIN thắt còn 0.9 mm dưới D1 | **Đã sửa một phần.** Dời via GND, điện trở F1 → J1 giảm từ 3.8 xuống 2.5 mΩ. Không xoay D1 như đề nghị: xoay thì pad GND kia lại chắn đường từ D1 tới J1 |
 | 7 | Nhỏ, nghi ngờ | VTREF qua 1 kΩ có thể tụt tới ngưỡng của board A | **Bác bỏ.** Đã tính cùng tải của board A: 3.218 V, ngưỡng cao nhất 2.916 V (`calculations.md` mục 5) |
 
-Sau khi sửa, board được đi dây lại và chạy lại mọi kiểm tra. Bản đã sửa chưa được review độc lập lần hai.
+Sau khi sửa, board được đi dây lại và chạy lại mọi kiểm tra. Bản đã sửa đã được review độc lập lần hai, xem dưới.
+
+## Review độc lập lần hai: rev 0.2
+
+Ngày 2026-12-29, commit `d6566c7`, một subagent mới, cùng loại tài liệu như lần đầu. Kết quả: **0 lỗi nghiêm trọng, 0 lỗi lớn, 5 lỗi nhỏ.** Từng phát hiện đã được đo hoặc tra lại.
+
+| # | Mức | Phát hiện và bằng chứng | Kết luận |
+|---|---|---|---|
+| 1 | Nhỏ | D2: datasheet lấy chân 1 là anode, KiCad là cathode; có thể lắp ngược | **Đã kiểm từ trước**, lần đầu #4. Vẫn xem hình xem trước |
+| 2 | Nhỏ | Đảo dây J2 thì F1 không bảo vệ | **Đã biết**, lần đầu #2. Bắt buộc có cầu chì ở converter và đo cực tính |
+| 3 | Nhỏ | Đồng GND ở hai lớp trong cách thành lỗ M3 0.2 mm; ren vít có thể nối GND với khung robot, bỏ qua mạch 1 MΩ, 4.7 nF | **Đúng, chưa sửa.** Đo lại: 1.80 mm từ tâm, cả 4 lỗ, cả 2 lớp. Cần sửa board và xuất lại file. Nếu dùng bản này: vít không chạm thành lỗ |
+| 4 | Nhỏ | D3 trong BOM ghi hãng CJ, datasheet là của Semtech | **Đúng, chưa sửa.** Mã C81598 là hàng Semtech. Tra thêm: D1 cũng ghi nhầm Bourns, hàng thật là BORN. Thông số không đổi ([parts.md](parts.md)) |
+| 5 | Nhỏ | Ghi chú cầu hàn trên schematic thiếu SB96 | **Bác bỏ.** SB96 thuộc PB7, board này không dùng |
 
 ## Điều reviewer không kiểm được
 

@@ -14,13 +14,13 @@
 | J4, SWD | Samtec FTSH-105-01-L-DV-K | MIPI10, khớp CN5 của Nucleo | C5155080 / 4069 / 1.43 | [Samtec FTSH](https://suddendocs.samtec.com/catalog_english/ftsh_smt.pdf) |
 | Cáp J4 → CN5 | Samtec FFSD-05-D-06.00-01-N | 10 chân, 15 cm, −40 đến 105 °C. Thứ tự dây 1:1 `CHƯA XÁC MINH`, đo thông mạch trước khi cắm; ổ cắm không được bịt chân 7 | khoảng 6 | [Samtec FFSD](https://suddendocs.samtec.com/catalog_english/ffsd.pdf) |
 | Cầu chì và đế | Littelfuse 0154001.DRT | 1 A chậm, 125 V DC, cắt 50 A; thay được không cần hàn. I²t 1.98 A²s, 0.225 Ω | C206909 / 1312 / 1.59 | [154](https://www.lcsc.com/datasheet/C206909.pdf), [452/454](https://www.lcsc.com/datasheet/C44669.pdf) |
-| TVS VIN | SMCJ60CA | Giống board A. So với SMCJ33CA ở mục 2 | C511910 / 7037 / 0.20 | [Bourns](https://www.bourns.com/docs/Product-Datasheets/SMCJ.pdf) |
+| TVS VIN | SMCJ60CA | Giống board A. So với SMCJ33CA ở mục 2. Hàng thật là BORN, BOM ghi nhầm Bourns; [thông số giống](https://datasheet.lcsc.com/datasheet/pdf/2fbf12c65b5205f8a570dec2e320393c.pdf?productCode=C511910) | C511910 / 7037 / 0.20 | [Bourns](https://www.bourns.com/docs/Product-Datasheets/SMCJ.pdf) |
 | CAN transceiver | TCAN3413DR | 3.3 V, 8 Mbit/s, bus ±58 V, STB tự kéo lên, rò 5 µA khi mất nguồn | C22433320 / 1207 / 1.09 | [TI](https://www.ti.com/lit/ds/symlink/tcan3413.pdf) |
 | ESD CAN | ESD2CANFD24DBZR | ±24 V, 2.5 pF | C20345391 / 2409 / 0.18 | [TI, bản -Q1](https://www.ti.com/lit/ds/symlink/esd2can24-q1.pdf) |
 | ESD tín hiệu ×2 | TPD4E05U06DQAR | 5.5 V, khoảng 0.5 pF. SWDIO, SWCLK, SWO, NRST, VTREF, PLUG_DET, dư 2 kênh | C138714 / 93527 / 0.08 | [TI](https://www.ti.com/lit/ds/symlink/tpd4e05u06.pdf) |
 | Cuộn chống nhiễu CAN (không lắp) | ACT45B-510-2P-TL003 | Chừa chỗ, lắp 0 Ω | C76584 | [TDK](https://product.tdk.com/system/files/dam/doc/product/emc/emc/cmf_cmc/catalog/cmf_automotive_signal_act45b_en.pdf) |
 | LED báo VIN | KT-0603G (KENTO) | Xanh lá, giống board A | C12624 | [LCSC](https://www.lcsc.com/datasheet/C12624.pdf) |
-| Diode song song LED | 1N4148W | Giữ áp ngược LED khoảng 1 V khi đấu ngược VIN | C81598 / 2669247 / 0.01 | [LCSC](https://www.lcsc.com/datasheet/C81598.pdf) |
+| Diode song song LED | 1N4148W | Giữ áp ngược LED khoảng 1 V khi đấu ngược VIN. Hàng thật là Semtech, BOM ghi nhầm CJ | C81598 / 2669247 / 0.01 | [LCSC](https://www.lcsc.com/datasheet/C81598.pdf) |
 | Trở LED | 1206W4F2202T5E | 22 kΩ, 0.25 W, 200 V | C25830 / 25365 | Cùng họ với [C17902](https://www.lcsc.com/datasheet/C17902.pdf) |
 
 Các R, C nhỏ còn lại dùng lại mã của board A.

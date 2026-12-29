@@ -52,8 +52,9 @@ Vẫn phải nhìn hình xem trước của JLCPCB trước khi xác nhận:
 ## 5. Còn mở
 
 - **Robot phải có cầu chì trên dây + tại converter.** F1 không bảo vệ khi dây J2 bị đấu ngược ([review.md](review.md) mục 2).
-- Chưa thử trên phần cứng. Bản sau review chưa được review lần hai. Nên làm ít board trước.
+- Chưa thử trên phần cứng. Nên làm ít board trước.
 - Chưa xác minh: thứ tự dây cáp FFSD-05, bản vẽ riêng của J2 (43045-0200).
+- `bom.csv` ghi sai hãng của D1 và D3; mã LCSC đúng ([review.md](review.md)).
 - Tồn kho và giá phải kiểm lại trên JLCPCB.
 - Các giả định về robot: [requirements.md](requirements.md).
 

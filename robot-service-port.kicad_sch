@@ -7,7 +7,7 @@
 	(title_block
 		(title "Robot service port")
 		(date "2026-12-29")
-		(rev "0.1")
+		(rev "0.2")
 		(comment 1 "Board B. Fixed in the robot. 24 V from the converter, never from the battery.")
 	)
 	(lib_symbols
@@ -6755,7 +6755,7 @@
 			)
 		)
 	)
-	(text "LED on = 24 V present and F1 good. D3 protects the LED when J2 is wired backwards."
+	(text "LED on = 24 V present and F1 good. D3 protects only the LED when J2 is wired backwards.\nREVERSED J2 IS NOT PROTECTED HERE: fit a fuse at the converter and check polarity first."
 		(exclude_from_sim no)
 		(at 16.51 77.47 0)
 		(effects
@@ -13615,7 +13615,7 @@
 		)
 		(uuid "5657a179-9c2d-5017-966b-0dfa04b61576")
 	)
-	(text "CN11-18, next to the 3V3 pin, is 5 V."
+	(text "CN11-18, next to the 3V3 pin, is 5 V. CN11 and CN12 are not fitted: solder headers.\nSB12, SB64 OFF (default). SB11 OFF, or keep CN10-14 empty."
 		(exclude_from_sim no)
 		(at 293.37 203.2 0)
 		(effects
@@ -13628,14 +13628,14 @@
 	)
 	(text "Cable J3: 30 cm at most. Cable J4: 15 cm at most.\nHarness J1: 15 cm at most, SWDIO, SWCLK and SWO each\ntwisted with a ground wire."
 		(exclude_from_sim no)
-		(at 293.37 210.82 0)
+		(at 293.37 214.63 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left top)
 		)
-		(uuid "928cb9e2-437c-5648-9206-4624b42eb63b")
+		(uuid "ae094e49-dd40-5443-8d17-cec10825759a")
 	)
 	(sheet_instances
 		(path "/"

@@ -36,7 +36,36 @@ JLCPCB `JLC04161H-7628`, dày 1.6 mm, giống board A: F.Cu tín hiệu, In1.Cu 
 
 0.6 mm theo IPC-2221, dây ngoài không phủ, 51–100 V. Con số này lấy từ kiến thức chung, chưa mở được bản tiêu chuẩn.
 
-## 4. Còn mở
+## 4. Đi dây
+
+`tools/route_board.py` đi dây: cặp CAN và vùng đồng 24 V, SHELL khai báo tay, phần còn lại do `tools/router.mjs` tự đi. Chạy lại cho ra cùng kết quả.
+
+| Lớp | Nội dung |
+|---|---|
+| F.Cu | Linh kiện, vùng 24 V, cặp CAN, hầu hết tín hiệu, GND |
+| In1.Cu | Một vùng GND liền, không có dây |
+| In2.Cu | 3V3 dưới J3 và U1, GND ở phần còn lại |
+| B.Cu | Các đoạn ngắn để dây chéo nhau, GND |
+
+| Yêu cầu | Kết quả đo |
+|---|---|
+| GND liền dưới SWD và CAN | In1 là một mảnh, khe dài nhất 4.2 mm |
+| SWCLK và SWO tách nhau, GND ở giữa | Khe nhỏ nhất 0.78 mm |
+| CANH, CANL | 0.25 mm, khe 1.65 mm: tính ra khoảng 114 Ω (đích 120 Ω ±15 %). Chỉ ở F.Cu; J1 tới L1 dài 16.9 và 13.4 mm |
+| 24 V | J2 → F1 0.5 mΩ, F1 → J1 2.5 mΩ (chỉ phần đồng) |
+| 3V3 tới U1 | 2.6 mΩ |
+| Lỗ M3 cách ly với GND | Không có đồng, dây, via trong bán kính 3.7 mm ở hai mặt ngoài |
+
+PLUG_DET chạy ở B.Cu qua vùng CAN, không đi giữa hai dây CAN.
+
+## 5. DRC và script kiểm tra
+
+- `kicad-cli pcb drc --schematic-parity --severity-all --exit-code-violations`: 0 lỗi, 0 cảnh báo, 0 kết nối hở, khớp schematic.
+- `python checks/check_drc_full.py` bật thêm 5 loại kiểm KiCad mặc định bỏ qua: 1 cảnh báo tên footprint của J2, chấp nhận.
+- `checks/check_routing.py`, `checks/check_placement.py`, `checks/impedance.mjs` đo các yêu cầu ở mục 1 và 4.
+
+## 6. Còn mở
 
 - Ảnh 3D: J1, J2, J3 và đế cầu chì là khối đơn giản, vì thư viện trên máy không có model. Không dùng để thiết kế vỏ hay giá đỡ.
-- Tên linh kiện nhỏ chỉ có trên bản vẽ lắp ráp, không in lên board.
+- D2: kiểm góc xoay khi xuất pick-and-place, vì datasheet LED đánh số chân ngược với footprint.
+- Bản đã sửa sau [review](review.md) chưa được review lần hai.

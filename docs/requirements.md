@@ -73,6 +73,7 @@ Header STM32 (JST XA): 1 = 3V3, 2 = GND, 3 = FDCAN2_TX, 4 = GND, 5 = FDCAN2_RX, 
 - **NRST kéo lên 10 kΩ về VTREF của Nucleo**, thêm 100 Ω nối tiếp. Chân NRST lộ ra ngoài vỏ, nước hoặc bụi dẫn điện có thể giữ robot ở reset. Ngưỡng điện trở rò giảm từ 21 kΩ xuống 3.6 kΩ. Không kéo về 3V3 của header STM32, vì đứt dây đó sẽ kéo NRST xuống.
 - **33 Ω nối tiếp** trên SWDIO, SWCLK, SWO: giảm phản xạ của dây và hạn dòng khi chạm chập ở cổng. Thêm ở giai đoạn schematic.
 - **SHELL:** 1 MΩ song song 4.7 nF 1 kV về GND, như board A.
+- **Cầu chì ở đầu converter (bắt buộc, phía robot):** F1 không bảo vệ khi dây J2 bị đấu ngược, vì dòng chảy về qua GND của Nucleo. Phải có cầu chì trên dây + ngay tại converter, và đo cực tính ở đầu cáp J2 trước khi cắm lần đầu.
 - **Nắp che** cho ổ PT khi không dùng. Nên coi là bắt buộc.
 
 Không thêm: bus switch ngắt SWD và NRST khi chưa cắm máy. Nó bảo vệ tốt hơn khi cổng bị ướt, nhưng thêm IC trên đường SWD và một điểm hỏng. Thêm được nếu muốn.

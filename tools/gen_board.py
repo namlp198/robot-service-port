@@ -61,12 +61,12 @@ TOP_TEXT = [
     ("24 V FROM CONVERTER ONLY, NOT BATTERY", 30, 2.9, 1.0, 0),
     ("J1", 5.4, 37.9, 1.0, 0), ("SHELL", 10.4, 39.5, 0.8, 0),
     ("J2 24 V IN", 44, 32.05, 0.8, 0), ("+", 49, 37, 1.5, 0), ("GND", 41.4, 34, 0.8, 0),
-    ("F1 1 A", 33.5, 32.4, 0.8, 0), ("24 V OK", 34, 39.25, 0.8, 0),
+    ("1 A SLOW 125 V", 33.5, 32.45, 0.8, 0), ("24 V OK", 34, 39.25, 0.8, 0),
     ("J3 STM32", 49.4, 9.5, 0.8, 0), ("J4 SWD\nNUCLEO CN5", 46.4, 5.8, 0.8, 0),
 ] + [(name, 50.3, 31.25 - 2.5 * i, 0.8, 0) for i, name in
      enumerate(("3V3", "GND", "TX", "GND", "RX", "GND", "STB", "PLUG"))]
 BOTTOM_TEXT = [
-    ("ROBOT SERVICE PORT  REV 0.1", 32, 8, 1.2, 0),
+    ("ROBOT SERVICE PORT  REV 0.2", 32, 8, 1.2, 0),
     ("NOT A SAFETY DEVICE", 32, 12, 1.0, 0),
     ("24 V FROM CONVERTER ONLY\nNEVER FROM THE BATTERY", 32, 17, 1.2, 0),
     ("DO NOT CONNECT TO THE MOTOR CAN BUS", 33, 22, 1.0, 0),
@@ -162,6 +162,40 @@ def silk(board):
         add_text(board, "1", *number, 1.0, 0, pcbnew.F_SilkS)
 
 
+def references(board):
+    """Print the reference of every part next to it, where it covers no pad, hole or other text."""
+    boxes = lambda r, m=0.0: (r.GetLeft() / 1e6 - m, r.GetTop() / 1e6 - m, r.GetRight() / 1e6 + m, r.GetBottom() / 1e6 + m)
+    taken, done = [], []
+    for item in board.GetDrawings():
+        if item.GetLayer() == pcbnew.F_SilkS:
+            taken.append(boxes(item.GetBoundingBox(), 0.1))
+    for fp in board.GetFootprints():
+        taken += [boxes(p.GetBoundingBox(), 0.2) for p in fp.Pads()]
+        taken += [boxes(g.GetBoundingBox(), 0.1) for g in fp.GraphicalItems() if g.GetLayer() == pcbnew.F_SilkS]
+        taken.append(boxes(fp.GetCourtyard(pcbnew.F_CrtYd).BBox(), -0.15))
+    for fp in sorted(board.GetFootprints(), key=lambda f: f.GetReference()):
+        ref = fp.GetReference()
+        if ref[0] in "HTJ":                                          # named by the texts above
+            continue
+        x1, y1, x2, y2 = boxes(fp.GetCourtyard(pcbnew.F_CrtYd).BBox())
+        cx, cy, half = (x1 + x2) / 2, (y1 + y2) / 2, 0.38 * len(ref)
+        spots = [(cx + dx, y, 0) for dy in (0.5, 0.8) for dx in (0, -0.6, 0.6, -1.2, 1.2) for y in (y1 - dy, y2 + dy)]
+        spots += [(x, cy + dy, 0) for d in (0.1, 0.5) for dy in (0, -0.5, 0.5, -1, 1) for x in (x1 - half - d, x2 + half + d)]
+        spots += [(x, cy + dy, 90) for d in (0.5, 0.8) for dy in (0, -0.6, 0.6) for x in (x1 - d, x2 + d)]
+        for x, y, rot in spots:
+            w, h = (half, 0.42) if rot == 0 else (0.42, half)
+            box = (x - w, y - h, x + w, y + h)
+            inside = OX + 0.5 < box[0] and box[2] < OX + W - 0.5 and OY + 0.5 < box[1] and box[3] < OY + H - 0.5
+            if inside and not any(box[0] < t[2] and t[0] < box[2] and box[1] < t[3] and t[1] < box[3] for t in taken):
+                add_text(board, ref, x - OX, y - OY, 0.8, rot, pcbnew.F_SilkS)
+                taken.append(box)
+                done.append(ref)
+                break
+        else:
+            print(f"no room for the name of {ref}")
+    print(f"names printed: {len(done)}")
+
+
 def place(board, root):
     refs = {c.get("ref") for c in root.iter("comp")}
     if refs != set(PLACE):
@@ -203,8 +237,7 @@ def place(board, root):
         text = fp.Reference()
         text.SetTextSize(pcbnew.VECTOR2I(mm(0.8), mm(0.8)))
         text.SetTextThickness(mm(0.12))
-        # Assembly drawing: every reference on the Fab layer. The board is too dense for silk
-        # references of the small parts; the texts above name what a user has to find.
+        # Assembly drawing: every reference on the Fab layer. references() prints them on the silk screen.
         text.SetLayer(pcbnew.F_Fab)
         text.SetPosition(fp.GetPosition())
         for item in list(fp.GraphicalItems()):
@@ -258,11 +291,12 @@ def main():
     board.GetDesignSettings().SetBoardThickness(mm(1.6))
     title = board.GetTitleBlock()
     title.SetTitle("Robot service port - board B")
-    title.SetRevision("0.1")
+    title.SetRevision("0.2")
     title.SetDate("2026-12-29")
     place(board, netlist())
     outline(board)
     silk(board)
+    references(board)
     pcbnew.SaveBoard(str(BOARD), board, True)
     text = BOARD.read_text(encoding="utf-8")
     text = text.replace("\t(setup\n", "\t(setup\n" + stackup_text(), 1)

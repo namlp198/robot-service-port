@@ -12,7 +12,7 @@
 | J3, tới STM32 | JST B08B-XASK-1-A | 2.5 mm, có khóa, 3 A, 250 V, −25 đến 85 °C. Khác họ với J2 nên không cắm nhầm 24 V vào 3.3 V | C491710 / 7855 / 0.19 | [JST XA](https://www.lcsc.com/datasheet/C491710.pdf) |
 | Đầu dây cho J3 | JST XAP-08V-1, SXA-001T-P0.6 | Dây 28–22 AWG | C264025, C246759 | như trên |
 | J4, SWD | Samtec FTSH-105-01-L-DV-K | MIPI10, khớp CN5 của Nucleo | C5155080 / 4069 / 1.43 | [Samtec FTSH](https://suddendocs.samtec.com/catalog_english/ftsh_smt.pdf) |
-| Cáp J4 → CN5 | Samtec FFSD-05-D-06.00-01-N | 10 chân, 15 cm, −40 đến 105 °C. Thứ tự dây 1:1 `CHƯA XÁC MINH`, đo thông mạch trước khi cắm | khoảng 6 | [Samtec FFSD](https://suddendocs.samtec.com/catalog_english/ffsd.pdf) |
+| Cáp J4 → CN5 | Samtec FFSD-05-D-06.00-01-N | 10 chân, 15 cm, −40 đến 105 °C. Thứ tự dây 1:1 `CHƯA XÁC MINH`, đo thông mạch trước khi cắm; ổ cắm không được bịt chân 7 | khoảng 6 | [Samtec FFSD](https://suddendocs.samtec.com/catalog_english/ffsd.pdf) |
 | Cầu chì và đế | Littelfuse 0154001.DRT | 1 A chậm, 125 V DC, cắt 50 A; thay được không cần hàn. I²t 1.98 A²s, 0.225 Ω | C206909 / 1312 / 1.59 | [154](https://www.lcsc.com/datasheet/C206909.pdf), [452/454](https://www.lcsc.com/datasheet/C44669.pdf) |
 | TVS VIN | SMCJ60CA | Giống board A. So với SMCJ33CA ở mục 2 | C511910 / 7037 / 0.20 | [Bourns](https://www.bourns.com/docs/Product-Datasheets/SMCJ.pdf) |
 | CAN transceiver | TCAN3413DR | 3.3 V, 8 Mbit/s, bus ±58 V, STB tự kéo lên, rò 5 µA khi mất nguồn | C22433320 / 1207 / 1.09 | [TI](https://www.ti.com/lit/ds/symlink/tcan3413.pdf) |

@@ -7,6 +7,7 @@ rest. The result is written to robot-service-port.kicad_pcb; check it with check
 Coordinates are millimetres from the top left corner of the board, as in gen_board.py.
 """
 import json
+import math
 import subprocess
 import sys
 import tempfile
@@ -14,7 +15,7 @@ from pathlib import Path
 
 import pcbnew
 
-from gen_board import BOARD, H, KICAD, OX, OY, RADIUS, ROOT, VIN_NETS, W, at, mm
+from gen_board import BOARD, H, KICAD, OX, OY, PLACE, RADIUS, ROOT, VIN_NETS, W, at, mm
 
 F, B, IN1, IN2 = pcbnew.F_Cu, pcbnew.B_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu
 VIA = (0.5, 0.3)                          # signal via: diameter, drill
@@ -27,8 +28,8 @@ def box(x1, y1, x2, y2):
 
 # (net, layer, outline, price for other nets that cross it). The fill keeps the net class clearance.
 AREAS = [
-    ("VIN", F, [(7.1, 32.1), (8.9, 32.1), (9.4, 34.5), (18.4, 34.5), (18.4, 37.6), (25.4, 37.6), (25.4, 34.0), (32.4, 34.0),
-                (32.4, 38.9), (28.2, 38.9), (28.2, 42.1), (26.5, 42.1), (26.5, 39.2), (14.6, 39.2), (14.6, 38.0), (7.1, 38.0)], 50),
+    ("VIN", F, [(7.1, 32.1), (8.9, 32.1), (9.4, 34.5), (20.8, 34.5), (20.8, 37.2), (25.4, 37.2), (25.4, 34.0), (32.4, 34.0),
+                (32.4, 38.9), (28.2, 38.9), (28.2, 42.1), (26.5, 42.1), (26.5, 39.5), (14.6, 39.5), (14.6, 38.0), (7.1, 38.0)], 50),
     ("VIN_24V", F, [(34.6, 34.0), (38.9, 34.0), (38.9, 35.4), (45.2, 35.4), (45.2, 38.2), (34.6, 38.2)], 50),
     ("SHELL", F, [(8.7, 40.6), (11.4, 40.6), (11.4, 42.4), (17.6, 42.4), (17.6, 44.2), (8.7, 44.2)], 50),
 ]
@@ -61,6 +62,7 @@ APART = [(a, b, 0.6, 2.0) for a in SWCLK for b in SWO] + \
 # PLUG_DET stays out of the CAN pair and the transceiver on F.Cu.
 AVOID = {"nets": ("PLUG_DET",), "layer": 0, "cost": 200, "rects": [(17.0, 22.0, 37.6, 30.5)]}
 FORCE = {}
+HOLE_KEEPOUT = 3.7                        # radius without copper around the M3 holes, F.Cu and B.Cu: screw head and washer
 SOLID = ("D1", "D4", "C3", "C6")
 
 
@@ -80,6 +82,8 @@ def job(board):
             r = pad.GetBoundingBox()
             net = short(pad.GetNetname())
             hole = pad.GetDrillSize().x > 0
+            if fp.GetReference().startswith("H"):
+                r.Inflate(mm(HOLE_KEEPOUT) - r.GetWidth() // 2)
             if not net and not hole and pad.GetNumber() == "" and not pad.IsOnCopperLayer():
                 continue                                             # paste only
             layers = [i for i, l in enumerate((F, B)) if pad.IsOnLayer(l)]
@@ -159,6 +163,29 @@ def no_pour(board, layer, x, y, half_x, half_y):
     board.Add(zone)
 
 
+def mounting_hole(board, x, y):
+    """No copper, track or via under the screw head and washer: the chassis must not touch GND."""
+    zone = pcbnew.ZONE(board)
+    layers = pcbnew.LSET()
+    layers.AddLayer(F)
+    layers.AddLayer(B)
+    zone.SetLayerSet(layers)
+    zone.SetZoneName("M3 screw head")
+    zone.SetIsRuleArea(True)
+    zone.SetDoNotAllowZoneFills(True)
+    zone.SetDoNotAllowTracks(True)
+    zone.SetDoNotAllowVias(True)
+    zone.SetDoNotAllowPads(False)
+    zone.SetDoNotAllowFootprints(False)
+    chain = pcbnew.SHAPE_LINE_CHAIN()
+    for k in range(48):
+        angle = math.tau * k / 48
+        chain.Append(at(x + HOLE_KEEPOUT * math.cos(angle), y + HOLE_KEEPOUT * math.sin(angle)))
+    chain.SetClosed(True)
+    zone.Outline().AddOutline(chain)
+    board.Add(zone)
+
+
 def fix_thermals(board):
     """Find pads without room for two thermal spokes and give them a good connection. Returns how many.
 
@@ -228,6 +255,9 @@ def main():
         add_zone(board, nets[net], IN2, outline, priority, f"{net} plane")
     for layer, name in ((F, "GND top"), (IN1, "GND plane"), (IN2, "GND inner 2"), (B, "GND bottom")):
         add_zone(board, nets["GND"], layer, box(0.3, 0.3, W - 0.3, H - 0.3), 0, name)
+    for ref, (x, y, _) in PLACE.items():
+        if ref.startswith("H"):
+            mounting_hole(board, x, y)
     for ref in SOLID:
         for pad in board.FindFootprintByReference(ref).Pads():
             pad.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)

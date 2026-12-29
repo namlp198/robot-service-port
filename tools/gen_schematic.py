@@ -13,7 +13,7 @@ from ksch import Library, Sheet, Str, dump, uid
 
 ROOT = Path(__file__).resolve().parent.parent
 PROJECT = "robot-service-port"
-REV, DATE = "0.1", "2026-12-29"
+REV, DATE = "0.2", "2026-12-29"
 LIB = gen_library.NAME
 
 R0402 = "Resistor_SMD:R_0402_1005Metric"
@@ -111,7 +111,8 @@ def input_block(s):
            texts={"Reference": (1.2, -0.4, "left"), "Value": (1.2, 0.4, "left")})
     s.gnd((43, 27), (51, 27))
     s.tp("TP1", "VIN", 56, 16)
-    s.text("LED on = 24 V present and F1 good. D3 protects the LED when J2 is wired backwards.", (6.5, 30.5))
+    s.text("LED on = 24 V present and F1 good. D3 protects only the LED when J2 is wired backwards.\n"
+           "REVERSED J2 IS NOT PROTECTED HERE: fit a fuse at the converter and check polarity first.", (6.5, 30.5))
 
 
 def stm32_block(s):
@@ -328,9 +329,10 @@ def notes(s):
         for text, x in zip(row, (115.5, 118, 126, 132)):
             if text:
                 s.text(text, (x, 71 + i))
-    s.text("CN11-18, next to the 3V3 pin, is 5 V.", (115.5, 80))
+    s.text("CN11-18, next to the 3V3 pin, is 5 V. CN11 and CN12 are not fitted: solder headers.\n"
+           "SB12, SB64 OFF (default). SB11 OFF, or keep CN10-14 empty.", (115.5, 80))
     s.text("Cable J3: 30 cm at most. Cable J4: 15 cm at most.\n"
-           "Harness J1: 15 cm at most, SWDIO, SWCLK and SWO each\ntwisted with a ground wire.", (115.5, 83))
+           "Harness J1: 15 cm at most, SWDIO, SWCLK and SWO each\ntwisted with a ground wire.", (115.5, 84.5))
 
 
 def main():

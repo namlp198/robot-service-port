@@ -87,6 +87,23 @@ trunk = [sum(math.hypot(s[3] - s[1], s[4] - s[2]) for s in seg[n] if min(s[1], s
 report(abs(trunk[0] - trunk[1]) <= 5, f"CANH / CANL, J1 to L1: {trunk[0]:.1f} / {trunk[1]:.1f} mm, difference {abs(trunk[0] - trunk[1]):.1f} mm (limit 5)")
 print(f"       {len(vias)} vias, {sum(short(v.GetNetname()) == 'GND' for v in vias)} of them GND")
 
+# 4. mounting holes: free of copper under the screw head and washer (M3 washer: 3.5 mm radius)
+for ref in ("H1", "H2", "H3", "H4"):
+    c = board.FindFootprintByReference(ref).GetPosition()
+    disc = pcbnew.SHAPE_POLY_SET()
+    disc.NewOutline()
+    for k in range(72):
+        disc.Append(int(c.x + 3.5e6 * math.cos(math.tau * k / 72)), int(c.y + 3.5e6 * math.sin(math.tau * k / 72)))
+    area = 0
+    for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
+        for zone in board.Zones():
+            if zone.IsOnLayer(layer) and not zone.GetIsRuleArea():
+                part = pcbnew.SHAPE_POLY_SET(zone.GetFilledPolysList(layer))
+                part.BooleanIntersection(disc)
+                area += part.Area() / 1e12
+    touch = [t for t in tracks + vias if min(math.hypot(p.x - c.x, p.y - c.y) for p in (t.GetStart(), t.GetEnd())) / 1e6 < 3.5 + 0.25]
+    report(area < 1e-6 and not touch, f"{ref}: {area:.2f} mm2 copper area and {len(touch)} tracks or vias within 3.5 mm on the outer layers (limit 0)")
+
 # 5. power paths
 def polygons(net, layer):
     out = []
